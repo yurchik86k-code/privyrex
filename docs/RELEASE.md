@@ -5,7 +5,7 @@ Do not upload the development ZIP itself to PyPI.
 
 ## Local candidate
 
-- [ ] Extract fresh v0.5.0b1 into a new directory.
+- [ ] Extract fresh v0.5.0b2 into a new directory.
 - [ ] Run scripts/Test-Privyrex.ps1 (expected 171 test cases plus subtests).
 - [ ] Review dependency snapshot and provenance; no private index or credentials.
 - [ ] Run scripts/Test-Release.ps1. All steps must pass; audit unavailability,
@@ -45,7 +45,7 @@ owner and repo. Use official trademark registries for target markets
    GitHub Actions publishing workflow/environment, restricted to the
    intended repository, workflow and release ref. Configure only after
    repository identity and CI are confirmed.
-4. Release the exact reviewed distributions, tag 0.5.0b1, and verify their
+4. Release the exact reviewed distributions, tag 0.5.0b2, and verify their
    metadata/checksums and independent install.
 5. Announce beta status honestly. No guarantees of anonymization or regulatory
    compliance and no unsupported performance claims.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0b2 - Documentation polish
+
+- Fix documentation URLs in package descriptions.
+- Prepare the community beta for publication on PyPI.
+- No changes to privacy transformations or dependencies.
+
 ## 0.5.0b1 — beta pre-release (2026-12-20)
 
 - Roll up the locally verified 0.4.2 ClickHouse empty-stream hotfix.
