@@ -10,7 +10,7 @@ analytical columns and transferring protected datasets. Data processing takes
 place in your Python process and explicitly configured data systems. There is
 no hosted service, telemetry, account requirement or artificial row quota.
 
-**Status: 0.5.0b1 (beta pre-release).** Use only synthetic or approved
+**Status: 0.5.0b2 (beta pre-release).** Use only synthetic or approved
 test data until your own security and compliance assessment is complete.
 Pseudonymization, masking and generalization do not guarantee anonymity.
 
@@ -111,15 +111,15 @@ measurement, not a current performance promise or database benchmark.
 
 ## Documentation
 
-- [API and policies](docs/API.md)
-- [Discovery](docs/DISCOVERY.md)
-- [PostgreSQL](docs/POSTGRESQL.md)
-- [ClickHouse](docs/CLICKHOUSE.md)
-- [Threat model and limitations](docs/THREAT_MODEL.md)
-- [Preparation and validation report](docs/QA_v0.5.0b1.md)
-- [Release checklist](docs/RELEASE.md)
-- [Security reporting](SECURITY.md)
-- [Contributing](CONTRIBUTING.md)
+- [API and policies](https://github.com/yurchik86k-code/privyrex/blob/main/docs/API.md)
+- [Discovery](https://github.com/yurchik86k-code/privyrex/blob/main/docs/DISCOVERY.md)
+- [PostgreSQL](https://github.com/yurchik86k-code/privyrex/blob/main/docs/POSTGRESQL.md)
+- [ClickHouse](https://github.com/yurchik86k-code/privyrex/blob/main/docs/CLICKHOUSE.md)
+- [Threat model and limitations](https://github.com/yurchik86k-code/privyrex/blob/main/docs/THREAT_MODEL.md)
+- [Preparation and validation report](https://github.com/yurchik86k-code/privyrex/blob/main/docs/QA_v0.5.0b1.md)
+- [Release checklist](https://github.com/yurchik86k-code/privyrex/blob/main/docs/RELEASE.md)
+- [Security reporting](https://github.com/yurchik86k-code/privyrex/blob/main/SECURITY.md)
+- [Contributing](https://github.com/yurchik86k-code/privyrex/blob/main/CONTRIBUTING.md)
 
 ## Development and testing
 

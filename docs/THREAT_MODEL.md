@@ -1,4 +1,4 @@
-# Threat model — beta 0.5.0b1
+# Threat model — beta 0.5.0b2
 
 ## Trust model
 

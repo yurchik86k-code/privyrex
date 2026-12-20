@@ -7,7 +7,7 @@ import sys
 import tarfile
 import zipfile
 
-VERSION = "0.5.0b1"
+VERSION = "0.5.0b2"
 REQUIRED = {"README.md", "LICENSE", "pyproject.toml", "SECURITY.md", "CHANGELOG.md"}
 PACKAGE = {"__init__.py", "engine.py", "policy.py", "transforms.py", "keys.py",
            "errors.py", "discovery.py", "detectors.py", "columnar.py", "parquet.py",

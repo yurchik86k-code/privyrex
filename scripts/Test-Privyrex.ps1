@@ -44,7 +44,7 @@ try {
     $Lock=& $Python -m pip freeze --exclude-editable
     if ($LASTEXITCODE -ne 0) { throw 'Freeze failed' }
     $Lock | Set-Content -Encoding ASCII requirements-lock-clean.txt
-    Write-Host 'PRIVYREX V0.5.0b1 LOCAL QA: PASS' -ForegroundColor Green
+    Write-Host 'PRIVYREX V0.5.0b2 LOCAL QA: PASS' -ForegroundColor Green
 }
 finally {
     Get-ChildItem Env:PIP_* | ForEach-Object { Remove-Item -LiteralPath ('Env:'+$_.Name) }
