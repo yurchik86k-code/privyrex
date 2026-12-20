@@ -1,0 +1,32 @@
+policy_id: customers.analytics
+version: '1'
+key:
+  env: PRIVYREX_DEMO_KEY_V1
+  version: '1'
+columns:
+  customer_id:
+    classification: pii
+    method: hmac_sha256
+    domain: customer_identity
+  full_name:
+    classification: pii
+    method: redact
+  phone:
+    classification: pii
+    method: mask
+    keep_first: 2
+    keep_last: 2
+  iin:
+    classification: pii
+    method: suppress
+  age:
+    classification: quasi
+    method: generalize_int
+    width: 5
+  birth_date:
+    classification: quasi
+    method: date_generalize
+    granularity: year
+  status:
+    classification: non_pii
+    method: keep

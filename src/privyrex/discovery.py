@@ -1,0 +1,154 @@
+"""Local, bounded discovery. Reports contain schema metadata and aggregate counts only."""
+from __future__ import annotations
+from dataclasses import dataclass
+from collections.abc import Mapping
+import math
+import re
+import yaml
+from .detectors import Detector, DEFAULT_DETECTORS, HEADER_ONLY
+from .errors import DataError, PolicyError
+from .policy import Policy
+
+
+def _header(name):
+    name = re.sub(r'(?<=[a-z0-9])(?=[A-Z])','_',name)
+    return re.sub(r'[^\w]+','_',name.casefold()).strip('_')
+
+
+def _hint(name, aliases):
+    name = '_'+_header(name)+'_'
+    return any('_'+_header(a)+'_' in name for a in aliases)
+
+
+@dataclass(frozen=True, slots=True)
+class Finding:
+    kind: str
+    matches: int
+    header_hint: bool
+    match_rate: float | None
+
+
+@dataclass(frozen=True, slots=True)
+class ColumnScan:
+    name: str
+    scanned_values: int
+    eligible_values: int
+    skipped_values: int
+    null_values: int
+    findings: tuple[Finding,...]
+
+    @property
+    def status(self):
+        return 'candidate' if self.findings else 'unknown'
+
+
+@dataclass(frozen=True, slots=True)
+class ScanReport:
+    total_rows: int
+    sampled_rows: int
+    columns: tuple[ColumnScan,...]
+
+    def to_dict(self):
+        return {'total_rows':self.total_rows,'sampled_rows':self.sampled_rows,
+                'sampling':'first_rows','review_required':True,
+                'columns':[{'name':c.name,'status':c.status,'scanned_values':c.scanned_values,
+                            'eligible_values':c.eligible_values,'skipped_values':c.skipped_values,
+                            'null_values':c.null_values,
+                            'findings':[{'kind':f.kind,'matches':f.matches,'header_hint':f.header_hint,
+                                         'match_rate':f.match_rate} for f in c.findings]} for c in self.columns]}
+
+    def summary(self):
+        return self.to_dict()
+
+    def generate_policy(self, policy_id='discovery.draft', version='1'):
+        """Conservative draft: all fields suppressed, even unknown ones. No auto keep."""
+        result = {'policy_id':policy_id,'version':version,
+                  'columns':{c.name:{'classification':'pii','method':'suppress'} for c in self.columns}}
+        Policy.from_dict(result)  # validate against existing core schema; never silently rename
+        return result
+
+    def generate_yaml(self, policy_id='discovery.draft', version='1'):
+        return '# REVIEW REQUIRED: conservative draft; no automatic release authorization.\n'+yaml.safe_dump(self.generate_policy(policy_id,version),sort_keys=False,allow_unicode=True)
+
+
+class PIIScanner:
+    def __init__(self, *, max_rows=1000, max_chars=512, detectors=None):
+        if type(max_rows) is not int or not 1<=max_rows<=100000 or type(max_chars) is not int or not 32<=max_chars<=4096:
+            raise DataError('Invalid discovery limits.')
+        self.max_rows,self.max_chars = max_rows,max_chars
+        self.detectors = DEFAULT_DETECTORS if detectors is None else tuple(detectors)
+        kinds = set(HEADER_ONLY)
+        for d in self.detectors:
+            if not isinstance(d,Detector) or type(d.kind) is not str or not re.fullmatch(r'[A-Z][A-Z0-9_]{0,63}',d.kind) or d.kind in kinds or not callable(d.matches) or type(d.aliases) is not tuple or any(type(a) is not str or not a for a in d.aliases):
+                raise DataError('Invalid discovery detector.')
+            kinds.add(d.kind)
+        if len(self.detectors)>64:
+            raise DataError('Too many discovery detectors.')
+
+    def _scan(self, columns, rows, total, pd=None):
+        if not columns or len(columns)>1024 or any(type(n) is not str or not n or len(n)>128 for n in columns) or len(set(columns))!=len(columns):
+            raise DataError('Invalid discovery schema.')
+        counts = [[0,0,0,[0]*len(self.detectors)] for _ in columns] # eligible, skipped, null, hits
+        sampled=0
+        for row in rows:
+            if len(row)!=len(columns):
+                raise DataError('Input schema mismatch.')
+            sampled+=1
+            for i,value in enumerate(row):
+                stats=counts[i]
+                if pd is not None and (value is pd.NA or value is pd.NaT):
+                    value=None
+                if type(value).__module__.startswith('numpy') and getattr(getattr(value,'dtype',None),'kind',None) in ('i','u','f','U','b') and getattr(value,'ndim',None)==0:
+                    value=value.item()
+                if value is None or (type(value) is float and math.isnan(value)):
+                    stats[2]+=1; continue
+                if type(value) is int and -10**self.max_chars < value < 10**self.max_chars:
+                    value=str(value)
+                if type(value) is not str or len(value)>self.max_chars:
+                    stats[1]+=1; continue
+                s=value.strip()
+                if not s:
+                    stats[1]+=1; continue
+                stats[0]+=1
+                for j,d in enumerate(self.detectors):
+                    try:
+                        hit=d.matches(s)
+                        if type(hit) is not bool:
+                            raise TypeError
+                    except Exception:
+                        raise DataError('Discovery detector failed.') from None
+                    stats[3][j]+=int(hit)
+        results=[]
+        for name,(eligible,skipped,nulls,hits) in zip(columns,counts,strict=True):
+            found=[]
+            for d,n in zip(self.detectors,hits,strict=True):
+                hint=_hint(name,d.aliases)
+                if n or hint:
+                    found.append(Finding(d.kind,n,hint,round(n/eligible,4) if eligible else None))
+            for kind,aliases in HEADER_ONLY.items():
+                if _hint(name,aliases):
+                    found.append(Finding(kind,0,True,None))
+            results.append(ColumnScan(name,eligible+skipped+nulls,eligible,skipped,nulls,tuple(found)))
+        return ScanReport(total,sampled,tuple(results))
+
+    def scan_pandas(self, frame):
+        try:
+            import pandas as pd
+        except ImportError:
+            raise DataError('Install privyrex[pandas] for DataFrame support.') from None
+        if not isinstance(frame,pd.DataFrame):
+            raise DataError('Expected a pandas DataFrame.')
+        return self._scan(list(frame.columns),frame.iloc[:self.max_rows].itertuples(index=False,name=None),len(frame),pd)
+
+    def scan_records(self, records):
+        if type(records) not in (list,tuple) or not records or not isinstance(records[0],Mapping):
+            raise DataError('Expected nonempty records list or tuple.')
+        columns=list(records[0])
+        # All schemas validated even beyond the sample; no values inspected there.
+        if any(type(n) is not str for n in columns):
+            raise DataError('Invalid discovery schema.')
+        expected=set(columns)
+        for row in records:
+            if not isinstance(row,Mapping) or set(row)!=expected:
+                raise DataError('Input schema mismatch.')
+        return self._scan(columns,(tuple(row[n] for n in columns) for row in records[:self.max_rows]),len(records))

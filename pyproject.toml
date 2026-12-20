@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77,<85"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "privyrex"
+version = "0.5.0b1"
+description = "Local-first data privacy engineering framework for structured data"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["privacy", "pii", "pseudonymization", "data-engineering", "masking", "lakehouse"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Security",
+    "Topic :: Database",
+]
+dependencies = ["PyYAML>=6.0.2,<7"]
+
+[project.urls]
+Homepage = "https://github.com/yurchik86k-code/privyrex"
+Repository = "https://github.com/yurchik86k-code/privyrex"
+Issues = "https://github.com/yurchik86k-code/privyrex/issues"
+Changelog = "https://github.com/yurchik86k-code/privyrex/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+pandas = ["pandas>=2.2.3,<3"]
+arrow = ["pyarrow>=26.0.1,<27"]
+polars = ["polars>=2.2.0,<3", "pyarrow>=26.0.1,<27"]
+performance = ["pyarrow>=26.0.1,<27", "polars>=2.2.0,<3", "psutil>=6,<9"]
+postgres = ["psycopg[binary]>=3.2,<4"]
+clickhouse = ["clickhouse-connect>=0.8.18,<1"]
+test = ["pytest>=8,<10"]
+all = ["pandas>=2.2.3,<3", "pyarrow>=26.0.1,<27", "polars>=2.2.0,<3", "psutil>=6,<9", "psycopg[binary]>=3.2,<4", "clickhouse-connect>=0.8.18,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["privyrex*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --tb=no"

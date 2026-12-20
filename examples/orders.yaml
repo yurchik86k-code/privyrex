@@ -1,0 +1,16 @@
+policy_id: orders.analytics
+version: '1'
+key:
+  env: PRIVYREX_DEMO_KEY_V1
+  version: '1'
+columns:
+  customer_id:
+    classification: pii
+    method: hmac_sha256
+    domain: customer_identity
+  order_id:
+    classification: non_pii
+    method: keep
+  amount:
+    classification: non_pii
+    method: keep
