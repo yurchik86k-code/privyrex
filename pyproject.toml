@@ -29,14 +29,14 @@ Issues = "https://github.com/yurchik86k-code/privyrex/issues"
 Changelog = "https://github.com/yurchik86k-code/privyrex/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
-pandas = ["pandas>=2.2.3,<3"]
+pandas = ["pandas>=2.2.3,<4"]
 arrow = ["pyarrow>=26.0.1,<27"]
 polars = ["polars>=2.2.0,<3", "pyarrow>=26.0.1,<27"]
 performance = ["pyarrow>=26.0.1,<27", "polars>=2.2.0,<3", "psutil>=6,<9"]
 postgres = ["psycopg[binary]>=3.2,<4"]
 clickhouse = ["clickhouse-connect>=0.8.18,<1"]
 test = ["pytest>=8,<10"]
-all = ["pandas>=2.2.3,<3", "pyarrow>=26.0.1,<27", "polars>=2.2.0,<3", "psutil>=6,<9", "psycopg[binary]>=3.2,<4", "clickhouse-connect>=0.8.18,<1"]
+all = ["pandas>=2.2.3,<4", "pyarrow>=26.0.1,<27", "polars>=2.2.0,<3", "psutil>=6,<9", "psycopg[binary]>=3.2,<4", "clickhouse-connect>=0.8.18,<1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
