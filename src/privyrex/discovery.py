@@ -5,19 +5,58 @@ from collections.abc import Mapping
 import math
 import re
 import yaml
-from .detectors import Detector, DEFAULT_DETECTORS, HEADER_ONLY
+from .detectors import Detector, DEFAULT_DETECTORS, HEADER_ONLY, IP_ADDRESS_PHRASES
 from .errors import DataError, PolicyError
 from .policy import Policy
 
 
 def _header(name):
+    # Split camelCase and acronym boundaries (emailStatus, IPAddress).
+    name = re.sub(r'(?<=[A-Z])(?=[A-Z][a-z])','_',name)
     name = re.sub(r'(?<=[a-z0-9])(?=[A-Z])','_',name)
-    return re.sub(r'[^\w]+','_',name.casefold()).strip('_')
+    return re.sub(r'_+','_',re.sub(r'[^\w]+','_',name.casefold())).strip('_')
 
 
-def _hint(name, aliases):
-    name = '_'+_header(name)+'_'
-    return any('_'+_header(a)+'_' in name for a in aliases)
+def _hint(name, aliases, *, metadata_suffixes=()):
+    header = _header(name).split('_')
+    patterns = [_header(alias).split('_') for alias in aliases]
+    for i in range(len(header)):
+        # Prefer a longer alias at the same starting position (phone_number
+        # rather than phone), so phone_number_status is also metadata.
+        size = max((len(a) for a in patterns if header[i:i+len(a)] == a),default=0)
+        if size and '_'.join(header[i+size:]) not in metadata_suffixes:
+            return True
+    return False
+
+
+_CONTACT_METADATA_SUFFIXES = (
+    'status','delivery_status','verification_status','verified','is_verified',
+    'verification_flag','verified_flag','opt_in','opt_out','count','cnt',
+)
+_NON_POSTAL_PHRASES = tuple(sorted({_header(a) for a in IP_ADDRESS_PHRASES +
+                                  ('email_address','e_mail_address')},
+                                key=len,reverse=True))
+
+
+def _address_hint(name, aliases):
+    # Remove explicit network/electronic-address phrases, not independent physical-address
+    # cues elsewhere in the same header (e.g. ip_address_home_address).
+    header = '_'+_header(name)+'_'
+    for phrase in _NON_POSTAL_PHRASES:
+        pattern = '_'+phrase+'_'
+        while pattern in header:
+            header = header.replace(pattern,'_')
+    return _hint(header,aliases)
+
+
+def _detector_hint(name, detector):
+    # Metadata disambiguation applies only to built-in rules.
+    if any(detector is d for d in DEFAULT_DETECTORS):
+        if detector.kind in ('EMAIL','PHONE'):
+            return _hint(name,detector.aliases,metadata_suffixes=_CONTACT_METADATA_SUFFIXES)
+        if detector.kind == 'IP_ADDRESS':
+            return _header(name) == 'ip' or _hint(name,detector.aliases)
+    return _hint(name,detector.aliases)
 
 
 @dataclass(frozen=True, slots=True)
@@ -122,11 +161,12 @@ class PIIScanner:
         for name,(eligible,skipped,nulls,hits) in zip(columns,counts,strict=True):
             found=[]
             for d,n in zip(self.detectors,hits,strict=True):
-                hint=_hint(name,d.aliases)
+                hint=_detector_hint(name,d)
                 if n or hint:
                     found.append(Finding(d.kind,n,hint,round(n/eligible,4) if eligible else None))
             for kind,aliases in HEADER_ONLY.items():
-                if _hint(name,aliases):
+                hint = _address_hint(name,aliases) if kind == 'ADDRESS' else _hint(name,aliases)
+                if hint:
                     found.append(Finding(kind,0,True,None))
             results.append(ColumnScan(name,eligible+skipped+nulls,eligible,skipped,nulls,tuple(found)))
         return ScanReport(total,sampled,tuple(results))

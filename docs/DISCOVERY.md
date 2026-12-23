@@ -1,6 +1,6 @@
 # Discovery v0.2.0 design notes
 
-- Whole-cell detection; deterministic prefix sample, 1,000 rows by default, 512 characters per cell. Scan does not mutate inputs. Eight built-in detectors: KZ_IIN, KZ_BIN, RU_INN, RU_SNILS, PAYMENT_CARD, KZ_IBAN, EMAIL, PHONE.
+- Whole-cell detection; deterministic prefix sample, 1,000 rows by default, 512 characters per cell. Scan does not mutate inputs. Nine built-in detectors: KZ_IIN, KZ_BIN, RU_INN, RU_SNILS, PAYMENT_CARD, KZ_IBAN, EMAIL, PHONE, IP_ADDRESS.
 - Candidate classes can overlap. Header evidence is independent of checksum or format. Counts/rates are not calibrated probabilities or legal classification.
 - KZ checksum: Kazakhstan IIN formation rules, order 521 (2023), https://old.adilet.zan.kz/rus/docs/V2300032942 ; BIN formation rules, order 423 (2023), https://adilet.zan.kz/rus/docs/V2300032918 ; shared checksum description https://www.adilet.zan.kz/rus/docs/P070000352_. The IIN detector uses checksum only rather than enforcing historical birth date encodings. BIN includes structural hints, not registration verification.
 - RU INN arithmetic: https://www.kholenkov.ru/data-validation/inn/ ; SNILS algorithm: https://www.consultant.ru/document/cons_doc_LAW_124607/68ac3b2d1745f9cc7d4332b63c2818ca5d5d20d0/ . Legacy SNILS below the checksum threshold are not value-matched.
@@ -8,3 +8,10 @@
 - Payment card Luhn, ASCII email and phone shape heuristics. No registry, network or telemetry. A match is not proof of identity, validity, assignment or card issuer.
 - Threat model extension: reports expose column names, counts and candidate categories; treat them as restricted metadata. Input data exists in process memory. Do not run untrusted custom detectors, which can execute arbitrary code. No samples in report or detector error message; Python debuggers/tracebacks with local-variable capture can still expose data. No guarantee against memory inspection or malicious callers.
 - Conservative policy draft suppresses every column, including unknowns; human review needed before using keep or HMAC. No formal anonymization or privacy guarantee. Core's existing scalar and ASCII column constraints remain. No free-text/NER, random sampling, nested detection, automated risk score, or production security review.
+
+## Discovery Core (P1, unreleased)
+
+- Adds ninth built-in candidate type, `IP_ADDRESS`: strict whole-cell IPv4/IPv6 literals via Python's standard library, including IPv4-mapped IPv6. CIDR, scoped IPv6, bracketed host/port, URLs and lists are not matched. A dotted software version can be indistinguishable from an IPv4 address; a match does not establish personal-data status.
+- Recognizes explicit network-address headers (for example `ip_address`, `IPAddress`, `client_ip`) without confusing network or explicit email-address phrases with a physical-address hint. Independent physical-address hints elsewhere in a column name remain candidates.
+- Recognizes camelCase/acronym header boundaries and normalizes repeated underscores. For built-in EMAIL/PHONE only, specific terminal metadata suffixes (for example `status`, `verified`, `delivery_status`, `count`) no longer count as standalone header evidence. Whole-cell value matches always remain candidates. Custom detector hint behavior is unchanged apart from normalization.
+- The report schema and conservative suppress-everything policy stay unchanged. An unknown or metadata-like status column is not certified safe. Semantic detection of names, physical addresses and birth dates is not implemented in P1.

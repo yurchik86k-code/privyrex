@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from collections.abc import Callable
 import re
+import ipaddress
 
 
 def digits(s, n):
@@ -84,6 +85,33 @@ def phone(s):
     return len(a)==11 and a[0] in '78' and (a[0]=='8' or ' ' in s or '-' in s or '(' in s)
 
 
+def ip_address(s):
+    """Strict standalone IPv4 or IPv6 literal, not a URL, CIDR or scoped host."""
+    # Fast rejection for unrelated cells before invoking the stdlib parser.
+    if not s or len(s)>45 or not s.isascii():
+        return False
+    if ':' not in s and (s.count('.') != 3 or not s.replace('.','').isdigit()):
+        return False
+    if '%' in s:
+        return False
+    try:
+        ipaddress.ip_address(s)
+    except ValueError:
+        return False
+    return True
+
+
+IP_ADDRESS_PHRASES = (
+    'ip_address','ipaddress','ipv4_address','ipv6_address','ipv4address','ipv6address',
+    'IPv4Address','IPv6Address','ip_адрес','адрес_ip',
+)
+IP_HEADER_ALIASES = IP_ADDRESS_PHRASES + (
+    'ipv4','ipv6','IPv4','IPv6','client_ip','customer_ip','user_ip','remote_ip',
+    'source_ip','src_ip','destination_ip','dst_ip','server_ip','public_ip','private_ip',
+    'last_ip','login_ip','request_ip','device_ip',
+)
+
+
 @dataclass(frozen=True, slots=True)
 class Detector:
     kind: str
@@ -98,8 +126,9 @@ DEFAULT_DETECTORS = (
     Detector('RU_SNILS',ru_snils,('snils','ru_snils','снилс')),
     Detector('PAYMENT_CARD',card,('card_number','pan','номер_карты','credit_card')),
     Detector('KZ_IBAN',kz_iban,('iban','kz_iban','ибан')),
-    Detector('EMAIL',email,('email','e_mail','электронная_почта')),
+    Detector('EMAIL',email,('email','e_mail','email_address','e_mail_address','электронная_почта')),
     Detector('PHONE',phone,('phone','phone_number','mobile','телефон','ұялы_телефон')),
+    Detector('IP_ADDRESS',ip_address,IP_HEADER_ALIASES),
 )
 # Schema hints alone never prove that values belong to this class.
 HEADER_ONLY = {
