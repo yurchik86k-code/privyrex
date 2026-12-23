@@ -1,0 +1,2 @@
+# Preserve exact benchmark evidence and source hashes across Git checkouts.
+* -text

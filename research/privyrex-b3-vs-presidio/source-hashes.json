@@ -1,0 +1,19 @@
+{
+  "benchmark.py": "76b1297cc8d12de03350683212956efca72c4d8b470b3214e3c24da05905ef38",
+  "worker.py": "91fa1634fd6a2c6e7ca2609192d62b20b6110b0f6b9bb89f6cfae085b85cb084",
+  "datasets.py": "18f49bbdf801a850900ef635e92f42ddfdcfa27c3b5fc2b8e123e520aa6e46cd",
+  "metrics.py": "31968fa85566262521f3f41717bb2147339e2433e1c4694ce42badfa9cf23baa",
+  "suite.py": "3bdabec44d8922b45249fa4a68a2b7fd972c786600626f10acbbdac914501dcd",
+  "design.py": "02be6059574014659e837d7cbbceec70e05c1afa36edbb82021d6136ea50ac57",
+  "make_publication.py": "b37e2ec0b0c166bd7ba44e9fab41936add2c6113e246c355140320773e402424",
+  "requirements/privyrex.txt": "7838442e4ffea24b8f5e872dcbcace2a5eb84a880922da12d0a95ac92ebd641a",
+  "requirements/presidio.txt": "72b2ef23940d01338b83e3ca4d23a1f7e38dff69f09216e72ad1fa0a912f2aad",
+  "README.md": "7bc73fd07713238ab3a2db4d08d5b48c1307dfbf7260d1188d282d28e4eaa8ec",
+  "METHODOLOGY.md": "8e1a8be6620c5e6583e1d8d36cce6ae4df3aafd3168ff0edf363d2332cb8b34d",
+  "scripts/Setup-Benchmark.ps1": "0a51e3eb22004e93fa9a7c390e7df54e9a96179b40e83e8040d6c9ce1dbde76b",
+  "scripts/Run-Benchmark.ps1": "0ed7ac24d6275e5fd40345c713a3488806ba9fe2e90307568b23d98aa36239ed",
+  "tests/test_lab.py": "02970cbd6813752bb83a7167aca5fcdebbac16e59d62abc0212aaaefb1eb111f",
+  "tests/test_suite.py": "a569289f96ec601fcc71e8e0ea985292353d2f59173ba271727395a7c82cc4b1",
+  ".gitignore": "8cd67bb6e052d4e84552f55141daaf2042819ab3ea57fd3116b8d21546d9e8e8",
+  "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+}

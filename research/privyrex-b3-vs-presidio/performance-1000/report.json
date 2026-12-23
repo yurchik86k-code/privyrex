@@ -1,0 +1,7478 @@
+{
+  "metadata": {
+    "status": "PASS",
+    "profile": "performance-1000",
+    "kit_sha256": "799240fb424007a8971232c295b7cb27dbd7fe66762b5e3166a9522954a4fa95",
+    "source_hashes": {
+      "benchmark.py": "76b1297cc8d12de03350683212956efca72c4d8b470b3214e3c24da05905ef38",
+      "worker.py": "91fa1634fd6a2c6e7ca2609192d62b20b6110b0f6b9bb89f6cfae085b85cb084",
+      "datasets.py": "18f49bbdf801a850900ef635e92f42ddfdcfa27c3b5fc2b8e123e520aa6e46cd",
+      "metrics.py": "31968fa85566262521f3f41717bb2147339e2433e1c4694ce42badfa9cf23baa",
+      "suite.py": "3bdabec44d8922b45249fa4a68a2b7fd972c786600626f10acbbdac914501dcd",
+      "design.py": "02be6059574014659e837d7cbbceec70e05c1afa36edbb82021d6136ea50ac57",
+      "make_publication.py": "b37e2ec0b0c166bd7ba44e9fab41936add2c6113e246c355140320773e402424",
+      "requirements/privyrex.txt": "7838442e4ffea24b8f5e872dcbcace2a5eb84a880922da12d0a95ac92ebd641a",
+      "requirements/presidio.txt": "72b2ef23940d01338b83e3ca4d23a1f7e38dff69f09216e72ad1fa0a912f2aad",
+      "README.md": "7bc73fd07713238ab3a2db4d08d5b48c1307dfbf7260d1188d282d28e4eaa8ec",
+      "METHODOLOGY.md": "8e1a8be6620c5e6583e1d8d36cce6ae4df3aafd3168ff0edf363d2332cb8b34d",
+      "scripts/Setup-Benchmark.ps1": "0a51e3eb22004e93fa9a7c390e7df54e9a96179b40e83e8040d6c9ce1dbde76b",
+      "scripts/Run-Benchmark.ps1": "0ed7ac24d6275e5fd40345c713a3488806ba9fe2e90307568b23d98aa36239ed",
+      "tests/test_lab.py": "02970cbd6813752bb83a7167aca5fcdebbac16e59d62abc0212aaaefb1eb111f",
+      "tests/test_suite.py": "a569289f96ec601fcc71e8e0ea985292353d2f59173ba271727395a7c82cc4b1",
+      ".gitignore": "8cd67bb6e052d4e84552f55141daaf2042819ab3ea57fd3116b8d21546d9e8e8",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "started_utc": "2026-12-23T12:24:42.445072+00:00",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "physical_cpus": 8,
+    "total_ram_gib": 15.74,
+    "min_available_gib": 3.0,
+    "max_rss_gib": 2.5,
+    "timeout_seconds": 600,
+    "runtime_mode": "one fresh worker at a time; counterbalanced order; 10-row warmup",
+    "model": "en_core_web_sm 3.8.0, en, most_common, bundled PSL",
+    "python": "3.12.10",
+    "quality_unit": "column/type pairs; binary_all separately",
+    "finished_utc": "2026-12-23T12:37:08.701414+00:00"
+  },
+  "runs": [
+    {
+      "engine": "privyrex",
+      "stage": "discovery",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.109375,
+      "dataset_sha256": "c26697391666a5e7c6670117197b61ffd8a733b263f2bf1df003eb36f38471fa",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.04144139999880281,
+      "elapsed_seconds": 0.11097309999968274,
+      "rows_per_second": 9011.192802605847,
+      "cells_per_second": 135167.8920390877,
+      "scores": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "reference_code"
+        ]
+      },
+      "predicted_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [
+          "PAYMENT_CARD"
+        ],
+        "event_date": [],
+        "empty_column": []
+      },
+      "truth_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [],
+        "event_date": [],
+        "empty_column": []
+      },
+      "value_evidence_only": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "reference_code"
+        ]
+      },
+      "configured_language": "rule-based",
+      "worker_wall_seconds": 0.6384842999996181,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 70.3,
+      "min_sampled_system_available_gib": 3.992,
+      "process_wall_seconds": 0.9220000000004802,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 1
+    },
+    {
+      "engine": "presidio",
+      "stage": "discovery",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 48.28125,
+      "dataset_sha256": "c26697391666a5e7c6670117197b61ffd8a733b263f2bf1df003eb36f38471fa",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.5463516999989224,
+      "elapsed_seconds": 50.5786678000004,
+      "rows_per_second": 19.771181082788267,
+      "cells_per_second": 296.567716241824,
+      "scores": {
+        "true_negative_columns": 3,
+        "binary_all": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATE_TIME": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LOCATION": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "US_BANK_NUMBER": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "event_date",
+          "order_amount",
+          "product_code",
+          "reference_code"
+        ]
+      },
+      "predicted_column_types": {
+        "email": [
+          "EMAIL_ADDRESS"
+        ],
+        "contact_phone": [
+          "PHONE_NUMBER"
+        ],
+        "card_number": [
+          "CREDIT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL_ADDRESS"
+        ],
+        "full_name": [
+          "PERSON"
+        ],
+        "home_address": [
+          "LOCATION"
+        ],
+        "birth_date": [
+          "DATE_TIME"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [
+          "DATE_TIME"
+        ],
+        "product_code": [
+          "US_BANK_NUMBER"
+        ],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [
+          "CREDIT_CARD"
+        ],
+        "event_date": [
+          "DATE_TIME"
+        ],
+        "empty_column": []
+      },
+      "truth_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [],
+        "event_date": [],
+        "empty_column": []
+      },
+      "configured_language": "en",
+      "worker_wall_seconds": 53.19915739999851,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 188.9,
+      "min_sampled_system_available_gib": 3.546,
+      "process_wall_seconds": 53.76499999999942,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 1
+    },
+    {
+      "engine": "presidio",
+      "stage": "discovery",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 76.8125,
+      "dataset_sha256": "c26697391666a5e7c6670117197b61ffd8a733b263f2bf1df003eb36f38471fa",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.5462318999998388,
+      "elapsed_seconds": 79.7625723000001,
+      "rows_per_second": 12.537208507253705,
+      "cells_per_second": 188.05812760880556,
+      "scores": {
+        "true_negative_columns": 3,
+        "binary_all": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATE_TIME": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LOCATION": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "US_BANK_NUMBER": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "event_date",
+          "order_amount",
+          "product_code",
+          "reference_code"
+        ]
+      },
+      "predicted_column_types": {
+        "email": [
+          "EMAIL_ADDRESS"
+        ],
+        "contact_phone": [
+          "PHONE_NUMBER"
+        ],
+        "card_number": [
+          "CREDIT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL_ADDRESS"
+        ],
+        "full_name": [
+          "PERSON"
+        ],
+        "home_address": [
+          "LOCATION"
+        ],
+        "birth_date": [
+          "DATE_TIME"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [
+          "DATE_TIME"
+        ],
+        "product_code": [
+          "US_BANK_NUMBER"
+        ],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [
+          "CREDIT_CARD"
+        ],
+        "event_date": [
+          "DATE_TIME"
+        ],
+        "empty_column": []
+      },
+      "truth_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [],
+        "event_date": [],
+        "empty_column": []
+      },
+      "configured_language": "en",
+      "worker_wall_seconds": 82.39609930000006,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 188.86,
+      "min_sampled_system_available_gib": 3.097,
+      "process_wall_seconds": 83.03100000000086,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 2
+    },
+    {
+      "engine": "privyrex",
+      "stage": "discovery",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.109375,
+      "dataset_sha256": "c26697391666a5e7c6670117197b61ffd8a733b263f2bf1df003eb36f38471fa",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.05431529999987106,
+      "elapsed_seconds": 0.12513700000090466,
+      "rows_per_second": 7991.241599149497,
+      "cells_per_second": 119868.62398724246,
+      "scores": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "reference_code"
+        ]
+      },
+      "predicted_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [
+          "PAYMENT_CARD"
+        ],
+        "event_date": [],
+        "empty_column": []
+      },
+      "truth_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [],
+        "event_date": [],
+        "empty_column": []
+      },
+      "value_evidence_only": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "reference_code"
+        ]
+      },
+      "configured_language": "rule-based",
+      "worker_wall_seconds": 0.8587363999995432,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 70.6,
+      "min_sampled_system_available_gib": 3.541,
+      "process_wall_seconds": 1.235000000000582,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 2
+    },
+    {
+      "engine": "privyrex",
+      "stage": "discovery",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.109375,
+      "dataset_sha256": "c26697391666a5e7c6670117197b61ffd8a733b263f2bf1df003eb36f38471fa",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.06114759999945818,
+      "elapsed_seconds": 0.13402230000065174,
+      "rows_per_second": 7461.444849067186,
+      "cells_per_second": 111921.67273600778,
+      "scores": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "reference_code"
+        ]
+      },
+      "predicted_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [
+          "PAYMENT_CARD"
+        ],
+        "event_date": [],
+        "empty_column": []
+      },
+      "truth_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [],
+        "event_date": [],
+        "empty_column": []
+      },
+      "value_evidence_only": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "reference_code"
+        ]
+      },
+      "configured_language": "rule-based",
+      "worker_wall_seconds": 0.8794678999984171,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 70.84,
+      "min_sampled_system_available_gib": 3.561,
+      "process_wall_seconds": 1.2029999999995198,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 3
+    },
+    {
+      "engine": "presidio",
+      "stage": "discovery",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 79.203125,
+      "dataset_sha256": "c26697391666a5e7c6670117197b61ffd8a733b263f2bf1df003eb36f38471fa",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.6220049999992625,
+      "elapsed_seconds": 82.80956160000096,
+      "rows_per_second": 12.075900182038742,
+      "cells_per_second": 181.13850273058114,
+      "scores": {
+        "true_negative_columns": 3,
+        "binary_all": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATE_TIME": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LOCATION": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "US_BANK_NUMBER": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "event_date",
+          "order_amount",
+          "product_code",
+          "reference_code"
+        ]
+      },
+      "predicted_column_types": {
+        "email": [
+          "EMAIL_ADDRESS"
+        ],
+        "contact_phone": [
+          "PHONE_NUMBER"
+        ],
+        "card_number": [
+          "CREDIT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL_ADDRESS"
+        ],
+        "full_name": [
+          "PERSON"
+        ],
+        "home_address": [
+          "LOCATION"
+        ],
+        "birth_date": [
+          "DATE_TIME"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [
+          "DATE_TIME"
+        ],
+        "product_code": [
+          "US_BANK_NUMBER"
+        ],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [
+          "CREDIT_CARD"
+        ],
+        "event_date": [
+          "DATE_TIME"
+        ],
+        "empty_column": []
+      },
+      "truth_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [],
+        "event_date": [],
+        "empty_column": []
+      },
+      "configured_language": "en",
+      "worker_wall_seconds": 85.89031729999988,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 187.85,
+      "min_sampled_system_available_gib": 3.249,
+      "process_wall_seconds": 86.48400000000038,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 3
+    },
+    {
+      "engine": "presidio",
+      "stage": "discovery",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 62.234375,
+      "dataset_sha256": "c26697391666a5e7c6670117197b61ffd8a733b263f2bf1df003eb36f38471fa",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.6044142000009742,
+      "elapsed_seconds": 64.39869069999986,
+      "rows_per_second": 15.528266011780921,
+      "cells_per_second": 232.92399017671383,
+      "scores": {
+        "true_negative_columns": 3,
+        "binary_all": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATE_TIME": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LOCATION": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "US_BANK_NUMBER": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "event_date",
+          "order_amount",
+          "product_code",
+          "reference_code"
+        ]
+      },
+      "predicted_column_types": {
+        "email": [
+          "EMAIL_ADDRESS"
+        ],
+        "contact_phone": [
+          "PHONE_NUMBER"
+        ],
+        "card_number": [
+          "CREDIT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL_ADDRESS"
+        ],
+        "full_name": [
+          "PERSON"
+        ],
+        "home_address": [
+          "LOCATION"
+        ],
+        "birth_date": [
+          "DATE_TIME"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [
+          "DATE_TIME"
+        ],
+        "product_code": [
+          "US_BANK_NUMBER"
+        ],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [
+          "CREDIT_CARD"
+        ],
+        "event_date": [
+          "DATE_TIME"
+        ],
+        "empty_column": []
+      },
+      "truth_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [],
+        "event_date": [],
+        "empty_column": []
+      },
+      "configured_language": "en",
+      "worker_wall_seconds": 67.16352299999926,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 188.5,
+      "min_sampled_system_available_gib": 3.431,
+      "process_wall_seconds": 67.65699999999924,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 4
+    },
+    {
+      "engine": "privyrex",
+      "stage": "discovery",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.109375,
+      "dataset_sha256": "c26697391666a5e7c6670117197b61ffd8a733b263f2bf1df003eb36f38471fa",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.03988070000013977,
+      "elapsed_seconds": 0.11194909999903757,
+      "rows_per_second": 8932.630990410795,
+      "cells_per_second": 133989.4648561619,
+      "scores": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "reference_code"
+        ]
+      },
+      "predicted_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [
+          "PAYMENT_CARD"
+        ],
+        "event_date": [],
+        "empty_column": []
+      },
+      "truth_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [],
+        "event_date": [],
+        "empty_column": []
+      },
+      "value_evidence_only": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "reference_code"
+        ]
+      },
+      "configured_language": "rule-based",
+      "worker_wall_seconds": 0.6275282999995397,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 70.5,
+      "min_sampled_system_available_gib": 3.672,
+      "process_wall_seconds": 0.8590000000003783,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 4
+    },
+    {
+      "engine": "privyrex",
+      "stage": "discovery",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.109375,
+      "dataset_sha256": "c26697391666a5e7c6670117197b61ffd8a733b263f2bf1df003eb36f38471fa",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.04124170000068261,
+      "elapsed_seconds": 0.11210879999998724,
+      "rows_per_second": 8919.906376663686,
+      "cells_per_second": 133798.5956499553,
+      "scores": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "reference_code"
+        ]
+      },
+      "predicted_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [
+          "PAYMENT_CARD"
+        ],
+        "event_date": [],
+        "empty_column": []
+      },
+      "truth_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [],
+        "event_date": [],
+        "empty_column": []
+      },
+      "value_evidence_only": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "reference_code"
+        ]
+      },
+      "configured_language": "rule-based",
+      "worker_wall_seconds": 0.645942200000718,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 69.84,
+      "min_sampled_system_available_gib": 3.674,
+      "process_wall_seconds": 0.9220000000004802,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 5
+    },
+    {
+      "engine": "presidio",
+      "stage": "discovery",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 41.5625,
+      "dataset_sha256": "c26697391666a5e7c6670117197b61ffd8a733b263f2bf1df003eb36f38471fa",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.5232476000001043,
+      "elapsed_seconds": 42.6902753000013,
+      "rows_per_second": 23.42453856229804,
+      "cells_per_second": 351.3680784344706,
+      "scores": {
+        "true_negative_columns": 3,
+        "binary_all": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATE_TIME": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LOCATION": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "US_BANK_NUMBER": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "event_date",
+          "order_amount",
+          "product_code",
+          "reference_code"
+        ]
+      },
+      "predicted_column_types": {
+        "email": [
+          "EMAIL_ADDRESS"
+        ],
+        "contact_phone": [
+          "PHONE_NUMBER"
+        ],
+        "card_number": [
+          "CREDIT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL_ADDRESS"
+        ],
+        "full_name": [
+          "PERSON"
+        ],
+        "home_address": [
+          "LOCATION"
+        ],
+        "birth_date": [
+          "DATE_TIME"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [
+          "DATE_TIME"
+        ],
+        "product_code": [
+          "US_BANK_NUMBER"
+        ],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [
+          "CREDIT_CARD"
+        ],
+        "event_date": [
+          "DATE_TIME"
+        ],
+        "empty_column": []
+      },
+      "truth_column_types": {
+        "email": [
+          "EMAIL"
+        ],
+        "contact_phone": [
+          "PHONE"
+        ],
+        "card_number": [
+          "PAYMENT_CARD"
+        ],
+        "rare_contact": [
+          "EMAIL"
+        ],
+        "full_name": [
+          "PERSON_NAME"
+        ],
+        "home_address": [
+          "ADDRESS"
+        ],
+        "birth_date": [
+          "BIRTH_DATE"
+        ],
+        "ip_address": [
+          "IP_ADDRESS"
+        ],
+        "order_amount": [],
+        "product_code": [],
+        "email_status": [],
+        "job_status": [],
+        "reference_code": [],
+        "event_date": [],
+        "empty_column": []
+      },
+      "configured_language": "en",
+      "worker_wall_seconds": 45.33237640000152,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 187.9,
+      "min_sampled_system_available_gib": 3.604,
+      "process_wall_seconds": 45.75,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 5
+    },
+    {
+      "engine": "presidio",
+      "stage": "transformation",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "7f35eb9c8275e431eac854a9e6a5e48bcce2d4317207c4f964a0491a88d70c36",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.2829985999997007,
+      "elapsed_seconds": 0.016826499999297084,
+      "rows_per_second": 59430.06567270522,
+      "cells_per_second": 891450.9850905782,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 178290.19701811564,
+      "worker_wall_seconds": 1.798028200000772,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 130.4,
+      "min_sampled_system_available_gib": 3.763,
+      "process_wall_seconds": 2.20299999999952,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 1
+    },
+    {
+      "engine": "privyrex",
+      "stage": "transformation",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "7f35eb9c8275e431eac854a9e6a5e48bcce2d4317207c4f964a0491a88d70c36",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.03899490000003425,
+      "elapsed_seconds": 0.0071290000014414545,
+      "rows_per_second": 140272.1278998182,
+      "cells_per_second": 2104081.918497273,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 420816.38369945466,
+      "worker_wall_seconds": 0.520462000000407,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 72.68,
+      "min_sampled_system_available_gib": 3.829,
+      "process_wall_seconds": 0.7340000000003783,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 1
+    },
+    {
+      "engine": "privyrex",
+      "stage": "transformation",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "7f35eb9c8275e431eac854a9e6a5e48bcce2d4317207c4f964a0491a88d70c36",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.041122999999060994,
+      "elapsed_seconds": 0.006967699999222532,
+      "rows_per_second": 143519.38230859276,
+      "cells_per_second": 2152790.734628891,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 430558.14692577824,
+      "worker_wall_seconds": 0.5086888000005274,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 72.61,
+      "min_sampled_system_available_gib": 3.815,
+      "process_wall_seconds": 0.75,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 2
+    },
+    {
+      "engine": "presidio",
+      "stage": "transformation",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "7f35eb9c8275e431eac854a9e6a5e48bcce2d4317207c4f964a0491a88d70c36",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.2529014000010648,
+      "elapsed_seconds": 0.01752219999980298,
+      "rows_per_second": 57070.45918955634,
+      "cells_per_second": 856056.8878433451,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 171211.377568669,
+      "worker_wall_seconds": 1.7693378000003577,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 130.51,
+      "min_sampled_system_available_gib": 3.746,
+      "process_wall_seconds": 2.1409999999996217,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 2
+    },
+    {
+      "engine": "presidio",
+      "stage": "transformation",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "7f35eb9c8275e431eac854a9e6a5e48bcce2d4317207c4f964a0491a88d70c36",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.268743299999187,
+      "elapsed_seconds": 0.018343499999900814,
+      "rows_per_second": 54515.22337642255,
+      "cells_per_second": 817728.3506463383,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 163545.67012926767,
+      "worker_wall_seconds": 1.793751400000474,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 128.94,
+      "min_sampled_system_available_gib": 3.702,
+      "process_wall_seconds": 2.20299999999952,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 3
+    },
+    {
+      "engine": "privyrex",
+      "stage": "transformation",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "7f35eb9c8275e431eac854a9e6a5e48bcce2d4317207c4f964a0491a88d70c36",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.04125610000119195,
+      "elapsed_seconds": 0.006949499998881947,
+      "rows_per_second": 143895.24428532735,
+      "cells_per_second": 2158428.6642799103,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 431685.7328559821,
+      "worker_wall_seconds": 0.5425159000005806,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 72.31,
+      "min_sampled_system_available_gib": 3.773,
+      "process_wall_seconds": 0.7970000000004802,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 3
+    },
+    {
+      "engine": "privyrex",
+      "stage": "transformation",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "7f35eb9c8275e431eac854a9e6a5e48bcce2d4317207c4f964a0491a88d70c36",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.041038200000912184,
+      "elapsed_seconds": 0.007080699999278295,
+      "rows_per_second": 141228.97455081076,
+      "cells_per_second": 2118434.618262161,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 423686.9236524323,
+      "worker_wall_seconds": 0.5109793999999965,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 72.56,
+      "min_sampled_system_available_gib": 3.77,
+      "process_wall_seconds": 0.75,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 4
+    },
+    {
+      "engine": "presidio",
+      "stage": "transformation",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "7f35eb9c8275e431eac854a9e6a5e48bcce2d4317207c4f964a0491a88d70c36",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.2395563000009133,
+      "elapsed_seconds": 0.017501300000731135,
+      "rows_per_second": 57138.61255782279,
+      "cells_per_second": 857079.1883673419,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 171415.83767346837,
+      "worker_wall_seconds": 1.7465217000008124,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 129.86,
+      "min_sampled_system_available_gib": 3.724,
+      "process_wall_seconds": 2.1560000000008586,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 4
+    },
+    {
+      "engine": "presidio",
+      "stage": "transformation",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "7f35eb9c8275e431eac854a9e6a5e48bcce2d4317207c4f964a0491a88d70c36",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.2569476999997278,
+      "elapsed_seconds": 0.01756269999896176,
+      "rows_per_second": 56938.853368736934,
+      "cells_per_second": 854082.8005310539,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 170816.5601062108,
+      "worker_wall_seconds": 1.775518700000248,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 129.1,
+      "min_sampled_system_available_gib": 3.716,
+      "process_wall_seconds": 2.139999999999418,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 5
+    },
+    {
+      "engine": "privyrex",
+      "stage": "transformation",
+      "schema": "named",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.0,
+      "dataset_sha256": "7f35eb9c8275e431eac854a9e6a5e48bcce2d4317207c4f964a0491a88d70c36",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.04074849999960861,
+      "elapsed_seconds": 0.00728019999951357,
+      "rows_per_second": 137358.8637766566,
+      "cells_per_second": 2060382.9566498492,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 412076.5913299698,
+      "worker_wall_seconds": 0.5147261999991315,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 72.46,
+      "min_sampled_system_available_gib": 3.765,
+      "process_wall_seconds": 0.75,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 5
+    },
+    {
+      "engine": "privyrex",
+      "stage": "discovery",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.125,
+      "dataset_sha256": "94c99311e6acb6d945dbf5d1a115daba6236a10dd0da955d06ed8e14f598eba4",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.04029850000006263,
+      "elapsed_seconds": 0.1254542999995465,
+      "rows_per_second": 7971.0300882760885,
+      "cells_per_second": 119565.45132414134,
+      "scores": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [
+          "field_07"
+        ],
+        "false_positive_columns": [
+          "field_13"
+        ]
+      },
+      "predicted_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [
+          "PAYMENT_CARD"
+        ],
+        "field_14": [],
+        "field_15": []
+      },
+      "truth_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [
+          "BIRTH_DATE"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [],
+        "field_14": [],
+        "field_15": []
+      },
+      "value_evidence_only": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [
+          "field_07"
+        ],
+        "false_positive_columns": [
+          "field_13"
+        ]
+      },
+      "configured_language": "rule-based",
+      "worker_wall_seconds": 0.6362777000013011,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 70.43,
+      "min_sampled_system_available_gib": 3.776,
+      "process_wall_seconds": 0.9220000000004802,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 1
+    },
+    {
+      "engine": "presidio",
+      "stage": "discovery",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 47.359375,
+      "dataset_sha256": "94c99311e6acb6d945dbf5d1a115daba6236a10dd0da955d06ed8e14f598eba4",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.529844000000594,
+      "elapsed_seconds": 48.84627120000005,
+      "rows_per_second": 20.472391759557667,
+      "cells_per_second": 307.085876393365,
+      "scores": {
+        "true_negative_columns": 3,
+        "binary_all": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATE_TIME": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LOCATION": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "US_BANK_NUMBER": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "field_09",
+          "field_10",
+          "field_13",
+          "field_14"
+        ]
+      },
+      "predicted_column_types": {
+        "field_01": [
+          "EMAIL_ADDRESS"
+        ],
+        "field_02": [
+          "PHONE_NUMBER"
+        ],
+        "field_03": [
+          "CREDIT_CARD"
+        ],
+        "field_04": [
+          "EMAIL_ADDRESS"
+        ],
+        "field_05": [
+          "PERSON"
+        ],
+        "field_06": [
+          "LOCATION"
+        ],
+        "field_07": [
+          "DATE_TIME"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [
+          "DATE_TIME"
+        ],
+        "field_10": [
+          "US_BANK_NUMBER"
+        ],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [
+          "CREDIT_CARD"
+        ],
+        "field_14": [
+          "DATE_TIME"
+        ],
+        "field_15": []
+      },
+      "truth_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [
+          "BIRTH_DATE"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [],
+        "field_14": [],
+        "field_15": []
+      },
+      "configured_language": "en",
+      "worker_wall_seconds": 51.46202710000034,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 188.4,
+      "min_sampled_system_available_gib": 3.509,
+      "process_wall_seconds": 51.90699999999924,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 1
+    },
+    {
+      "engine": "presidio",
+      "stage": "discovery",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 71.078125,
+      "dataset_sha256": "94c99311e6acb6d945dbf5d1a115daba6236a10dd0da955d06ed8e14f598eba4",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.6855104999995092,
+      "elapsed_seconds": 73.74057250000078,
+      "rows_per_second": 13.561055550524637,
+      "cells_per_second": 203.41583325786956,
+      "scores": {
+        "true_negative_columns": 3,
+        "binary_all": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATE_TIME": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LOCATION": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "US_BANK_NUMBER": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "field_09",
+          "field_10",
+          "field_13",
+          "field_14"
+        ]
+      },
+      "predicted_column_types": {
+        "field_01": [
+          "EMAIL_ADDRESS"
+        ],
+        "field_02": [
+          "PHONE_NUMBER"
+        ],
+        "field_03": [
+          "CREDIT_CARD"
+        ],
+        "field_04": [
+          "EMAIL_ADDRESS"
+        ],
+        "field_05": [
+          "PERSON"
+        ],
+        "field_06": [
+          "LOCATION"
+        ],
+        "field_07": [
+          "DATE_TIME"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [
+          "DATE_TIME"
+        ],
+        "field_10": [
+          "US_BANK_NUMBER"
+        ],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [
+          "CREDIT_CARD"
+        ],
+        "field_14": [
+          "DATE_TIME"
+        ],
+        "field_15": []
+      },
+      "truth_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [
+          "BIRTH_DATE"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [],
+        "field_14": [],
+        "field_15": []
+      },
+      "configured_language": "en",
+      "worker_wall_seconds": 76.61157060000005,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 188.32,
+      "min_sampled_system_available_gib": 2.63,
+      "process_wall_seconds": 77.07799999999952,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 2
+    },
+    {
+      "engine": "privyrex",
+      "stage": "discovery",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.125,
+      "dataset_sha256": "94c99311e6acb6d945dbf5d1a115daba6236a10dd0da955d06ed8e14f598eba4",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.047452400000111084,
+      "elapsed_seconds": 0.11955479999960517,
+      "rows_per_second": 8364.365127985682,
+      "cells_per_second": 125465.47691978521,
+      "scores": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [
+          "field_07"
+        ],
+        "false_positive_columns": [
+          "field_13"
+        ]
+      },
+      "predicted_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [
+          "PAYMENT_CARD"
+        ],
+        "field_14": [],
+        "field_15": []
+      },
+      "truth_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [
+          "BIRTH_DATE"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [],
+        "field_14": [],
+        "field_15": []
+      },
+      "value_evidence_only": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [
+          "field_07"
+        ],
+        "false_positive_columns": [
+          "field_13"
+        ]
+      },
+      "configured_language": "rule-based",
+      "worker_wall_seconds": 0.6699714999995194,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 70.37,
+      "min_sampled_system_available_gib": 3.585,
+      "process_wall_seconds": 0.9220000000004802,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 2
+    },
+    {
+      "engine": "privyrex",
+      "stage": "discovery",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.125,
+      "dataset_sha256": "94c99311e6acb6d945dbf5d1a115daba6236a10dd0da955d06ed8e14f598eba4",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.03897460000007413,
+      "elapsed_seconds": 0.12702879999960714,
+      "rows_per_second": 7872.230549317105,
+      "cells_per_second": 118083.45823975657,
+      "scores": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [
+          "field_07"
+        ],
+        "false_positive_columns": [
+          "field_13"
+        ]
+      },
+      "predicted_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [
+          "PAYMENT_CARD"
+        ],
+        "field_14": [],
+        "field_15": []
+      },
+      "truth_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [
+          "BIRTH_DATE"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [],
+        "field_14": [],
+        "field_15": []
+      },
+      "value_evidence_only": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [
+          "field_07"
+        ],
+        "false_positive_columns": [
+          "field_13"
+        ]
+      },
+      "configured_language": "rule-based",
+      "worker_wall_seconds": 0.6530258999991929,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 70.43,
+      "min_sampled_system_available_gib": 3.611,
+      "process_wall_seconds": 0.9210000000002765,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 3
+    },
+    {
+      "engine": "presidio",
+      "stage": "discovery",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 79.609375,
+      "dataset_sha256": "94c99311e6acb6d945dbf5d1a115daba6236a10dd0da955d06ed8e14f598eba4",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.552805499999522,
+      "elapsed_seconds": 83.15934329999982,
+      "rows_per_second": 12.025106985182292,
+      "cells_per_second": 180.37660477773437,
+      "scores": {
+        "true_negative_columns": 3,
+        "binary_all": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATE_TIME": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LOCATION": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "US_BANK_NUMBER": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "field_09",
+          "field_10",
+          "field_13",
+          "field_14"
+        ]
+      },
+      "predicted_column_types": {
+        "field_01": [
+          "EMAIL_ADDRESS"
+        ],
+        "field_02": [
+          "PHONE_NUMBER"
+        ],
+        "field_03": [
+          "CREDIT_CARD"
+        ],
+        "field_04": [
+          "EMAIL_ADDRESS"
+        ],
+        "field_05": [
+          "PERSON"
+        ],
+        "field_06": [
+          "LOCATION"
+        ],
+        "field_07": [
+          "DATE_TIME"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [
+          "DATE_TIME"
+        ],
+        "field_10": [
+          "US_BANK_NUMBER"
+        ],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [
+          "CREDIT_CARD"
+        ],
+        "field_14": [
+          "DATE_TIME"
+        ],
+        "field_15": []
+      },
+      "truth_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [
+          "BIRTH_DATE"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [],
+        "field_14": [],
+        "field_15": []
+      },
+      "configured_language": "en",
+      "worker_wall_seconds": 85.90036229999896,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 187.5,
+      "min_sampled_system_available_gib": 2.774,
+      "process_wall_seconds": 86.4380000000001,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 3
+    },
+    {
+      "engine": "presidio",
+      "stage": "discovery",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 61.859375,
+      "dataset_sha256": "94c99311e6acb6d945dbf5d1a115daba6236a10dd0da955d06ed8e14f598eba4",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.7782220999997662,
+      "elapsed_seconds": 64.32699890000004,
+      "rows_per_second": 15.545572109691557,
+      "cells_per_second": 233.18358164537335,
+      "scores": {
+        "true_negative_columns": 3,
+        "binary_all": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATE_TIME": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LOCATION": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "US_BANK_NUMBER": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "field_09",
+          "field_10",
+          "field_13",
+          "field_14"
+        ]
+      },
+      "predicted_column_types": {
+        "field_01": [
+          "EMAIL_ADDRESS"
+        ],
+        "field_02": [
+          "PHONE_NUMBER"
+        ],
+        "field_03": [
+          "CREDIT_CARD"
+        ],
+        "field_04": [
+          "EMAIL_ADDRESS"
+        ],
+        "field_05": [
+          "PERSON"
+        ],
+        "field_06": [
+          "LOCATION"
+        ],
+        "field_07": [
+          "DATE_TIME"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [
+          "DATE_TIME"
+        ],
+        "field_10": [
+          "US_BANK_NUMBER"
+        ],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [
+          "CREDIT_CARD"
+        ],
+        "field_14": [
+          "DATE_TIME"
+        ],
+        "field_15": []
+      },
+      "truth_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [
+          "BIRTH_DATE"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [],
+        "field_14": [],
+        "field_15": []
+      },
+      "configured_language": "en",
+      "worker_wall_seconds": 67.21046610000121,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 188.13,
+      "min_sampled_system_available_gib": 3.324,
+      "process_wall_seconds": 67.82799999999952,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 4
+    },
+    {
+      "engine": "privyrex",
+      "stage": "discovery",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.140625,
+      "dataset_sha256": "94c99311e6acb6d945dbf5d1a115daba6236a10dd0da955d06ed8e14f598eba4",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.050793200000043726,
+      "elapsed_seconds": 0.14556699999957345,
+      "rows_per_second": 6869.688871811127,
+      "cells_per_second": 103045.3330771669,
+      "scores": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [
+          "field_07"
+        ],
+        "false_positive_columns": [
+          "field_13"
+        ]
+      },
+      "predicted_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [
+          "PAYMENT_CARD"
+        ],
+        "field_14": [],
+        "field_15": []
+      },
+      "truth_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [
+          "BIRTH_DATE"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [],
+        "field_14": [],
+        "field_15": []
+      },
+      "value_evidence_only": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [
+          "field_07"
+        ],
+        "false_positive_columns": [
+          "field_13"
+        ]
+      },
+      "configured_language": "rule-based",
+      "worker_wall_seconds": 0.838961699999345,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 70.71,
+      "min_sampled_system_available_gib": 3.513,
+      "process_wall_seconds": 1.2030000000013388,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 4
+    },
+    {
+      "engine": "privyrex",
+      "stage": "discovery",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.140625,
+      "dataset_sha256": "94c99311e6acb6d945dbf5d1a115daba6236a10dd0da955d06ed8e14f598eba4",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.0657526000013604,
+      "elapsed_seconds": 0.13889259999996284,
+      "rows_per_second": 7199.8076211422895,
+      "cells_per_second": 107997.11431713434,
+      "scores": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [
+          "field_07"
+        ],
+        "false_positive_columns": [
+          "field_13"
+        ]
+      },
+      "predicted_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [
+          "PAYMENT_CARD"
+        ],
+        "field_14": [],
+        "field_15": []
+      },
+      "truth_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [
+          "BIRTH_DATE"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [],
+        "field_14": [],
+        "field_15": []
+      },
+      "value_evidence_only": {
+        "true_negative_columns": 6,
+        "binary_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "false_negative_columns": [
+          "field_07"
+        ],
+        "false_positive_columns": [
+          "field_13"
+        ]
+      },
+      "configured_language": "rule-based",
+      "worker_wall_seconds": 0.954805800000031,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 70.93,
+      "min_sampled_system_available_gib": 3.494,
+      "process_wall_seconds": 1.3289999999997235,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 5
+    },
+    {
+      "engine": "presidio",
+      "stage": "discovery",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 77.296875,
+      "dataset_sha256": "94c99311e6acb6d945dbf5d1a115daba6236a10dd0da955d06ed8e14f598eba4",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.9338694999987638,
+      "elapsed_seconds": 80.53250639999897,
+      "rows_per_second": 12.417346046987218,
+      "cells_per_second": 186.26019070480828,
+      "scores": {
+        "true_negative_columns": 3,
+        "binary_all": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "typed_common": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "typed_all": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "per_type": {
+          "ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "BIRTH_DATE": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DATE_TIME": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "EMAIL": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LOCATION": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "PAYMENT_CARD": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "PERSON_NAME": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "US_BANK_NUMBER": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          }
+        },
+        "false_negative_columns": [],
+        "false_positive_columns": [
+          "field_09",
+          "field_10",
+          "field_13",
+          "field_14"
+        ]
+      },
+      "predicted_column_types": {
+        "field_01": [
+          "EMAIL_ADDRESS"
+        ],
+        "field_02": [
+          "PHONE_NUMBER"
+        ],
+        "field_03": [
+          "CREDIT_CARD"
+        ],
+        "field_04": [
+          "EMAIL_ADDRESS"
+        ],
+        "field_05": [
+          "PERSON"
+        ],
+        "field_06": [
+          "LOCATION"
+        ],
+        "field_07": [
+          "DATE_TIME"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [
+          "DATE_TIME"
+        ],
+        "field_10": [
+          "US_BANK_NUMBER"
+        ],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [
+          "CREDIT_CARD"
+        ],
+        "field_14": [
+          "DATE_TIME"
+        ],
+        "field_15": []
+      },
+      "truth_column_types": {
+        "field_01": [
+          "EMAIL"
+        ],
+        "field_02": [
+          "PHONE"
+        ],
+        "field_03": [
+          "PAYMENT_CARD"
+        ],
+        "field_04": [
+          "EMAIL"
+        ],
+        "field_05": [
+          "PERSON_NAME"
+        ],
+        "field_06": [
+          "ADDRESS"
+        ],
+        "field_07": [
+          "BIRTH_DATE"
+        ],
+        "field_08": [
+          "IP_ADDRESS"
+        ],
+        "field_09": [],
+        "field_10": [],
+        "field_11": [],
+        "field_12": [],
+        "field_13": [],
+        "field_14": [],
+        "field_15": []
+      },
+      "configured_language": "en",
+      "worker_wall_seconds": 84.3207151000006,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 188.34,
+      "min_sampled_system_available_gib": 2.657,
+      "process_wall_seconds": 84.90600000000086,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 5
+    },
+    {
+      "engine": "presidio",
+      "stage": "transformation",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "3f031a78d5c462fafe7ad669e97a50486f1d36ca278fc0e2e933d88322b4c3ca",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.56942859999981,
+      "elapsed_seconds": 0.02060659999915515,
+      "rows_per_second": 48528.14147122762,
+      "cells_per_second": 727922.1220684142,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 145584.42441368283,
+      "worker_wall_seconds": 2.2552881999999954,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 129.59,
+      "min_sampled_system_available_gib": 3.547,
+      "process_wall_seconds": 2.75,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 1
+    },
+    {
+      "engine": "privyrex",
+      "stage": "transformation",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "3f031a78d5c462fafe7ad669e97a50486f1d36ca278fc0e2e933d88322b4c3ca",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.04682630000024801,
+      "elapsed_seconds": 0.0072774999989633216,
+      "rows_per_second": 137409.82482204738,
+      "cells_per_second": 2061147.3723307108,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 412229.4744661421,
+      "worker_wall_seconds": 0.6487931000010576,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 71.49,
+      "min_sampled_system_available_gib": 3.57,
+      "process_wall_seconds": 0.9529999999995198,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 1
+    },
+    {
+      "engine": "privyrex",
+      "stage": "transformation",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "3f031a78d5c462fafe7ad669e97a50486f1d36ca278fc0e2e933d88322b4c3ca",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.04143629999998666,
+      "elapsed_seconds": 0.0070071999998617684,
+      "rows_per_second": 142710.35506617866,
+      "cells_per_second": 2140655.3259926797,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 428131.065198536,
+      "worker_wall_seconds": 0.589926500000729,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 72.03,
+      "min_sampled_system_available_gib": 3.575,
+      "process_wall_seconds": 0.9369999999998981,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 2
+    },
+    {
+      "engine": "presidio",
+      "stage": "transformation",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.03125,
+      "dataset_sha256": "3f031a78d5c462fafe7ad669e97a50486f1d36ca278fc0e2e933d88322b4c3ca",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.2543281999987812,
+      "elapsed_seconds": 0.01839060000020254,
+      "rows_per_second": 54375.60492800598,
+      "cells_per_second": 815634.0739200898,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 163126.81478401794,
+      "worker_wall_seconds": 1.7813637999988714,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 129.73,
+      "min_sampled_system_available_gib": 3.524,
+      "process_wall_seconds": 2.20299999999952,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 2
+    },
+    {
+      "engine": "presidio",
+      "stage": "transformation",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "3f031a78d5c462fafe7ad669e97a50486f1d36ca278fc0e2e933d88322b4c3ca",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.2421837000001688,
+      "elapsed_seconds": 0.017610499999136664,
+      "rows_per_second": 56784.304820932055,
+      "cells_per_second": 851764.5723139808,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 170352.91446279615,
+      "worker_wall_seconds": 1.7719823999996152,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 130.2,
+      "min_sampled_system_available_gib": 3.534,
+      "process_wall_seconds": 2.140000000001237,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 3
+    },
+    {
+      "engine": "privyrex",
+      "stage": "transformation",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.0,
+      "dataset_sha256": "3f031a78d5c462fafe7ad669e97a50486f1d36ca278fc0e2e933d88322b4c3ca",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.042494699999224395,
+      "elapsed_seconds": 0.007097900001099333,
+      "rows_per_second": 140886.74112696975,
+      "cells_per_second": 2113301.116904546,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 422660.22338090924,
+      "worker_wall_seconds": 0.5381546000007802,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 71.54,
+      "min_sampled_system_available_gib": 3.564,
+      "process_wall_seconds": 0.8130000000001019,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 3
+    },
+    {
+      "engine": "privyrex",
+      "stage": "transformation",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.0,
+      "dataset_sha256": "3f031a78d5c462fafe7ad669e97a50486f1d36ca278fc0e2e933d88322b4c3ca",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.041173399999024696,
+      "elapsed_seconds": 0.007092200001352467,
+      "rows_per_second": 140999.97177311726,
+      "cells_per_second": 2114999.576596759,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 422999.91531935177,
+      "worker_wall_seconds": 0.5133411999995587,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 72.66,
+      "min_sampled_system_available_gib": 3.605,
+      "process_wall_seconds": 0.75,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 4
+    },
+    {
+      "engine": "presidio",
+      "stage": "transformation",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "3f031a78d5c462fafe7ad669e97a50486f1d36ca278fc0e2e933d88322b4c3ca",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.2445857000002434,
+      "elapsed_seconds": 0.016852700000526966,
+      "rows_per_second": 59337.672893288975,
+      "cells_per_second": 890065.0933993346,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 178013.01867986692,
+      "worker_wall_seconds": 1.7524052999997366,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 129.72,
+      "min_sampled_system_available_gib": 3.59,
+      "process_wall_seconds": 2.1559999999990396,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 4
+    },
+    {
+      "engine": "presidio",
+      "stage": "transformation",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.015625,
+      "dataset_sha256": "3f031a78d5c462fafe7ad669e97a50486f1d36ca278fc0e2e933d88322b4c3ca",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "presidio-structured": "0.0.10",
+        "presidio-analyzer": "2.2.366",
+        "presidio-anonymizer": "2.2.366",
+        "en-core-web-sm": "3.8.0",
+        "spacy": "3.8.21",
+        "tldextract": "5.4.0"
+      },
+      "init_seconds": 1.2696670000004815,
+      "elapsed_seconds": 0.01783890000115207,
+      "rows_per_second": 56057.268101475885,
+      "cells_per_second": 840859.0215221383,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 168171.80430442764,
+      "worker_wall_seconds": 1.7972461999997904,
+      "resolved_packages": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "annotated-doc==0.0.7",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "blis==1.3.4",
+        "catalogue==2.0.10",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "cloudpathlib==0.26.0",
+        "colorama==0.4.6",
+        "confection==1.3.4",
+        "cryptography==50.0.2",
+        "cymem==2.0.16",
+        "en_core_web_sm==3.8.0",
+        "filelock==4.7.0",
+        "h11==0.16.0",
+        "httpcore2==2.18.1",
+        "httpx2==2.18.1",
+        "idna==3.22",
+        "markdown-it-py==4.4.0",
+        "mdurl==0.1.2",
+        "murmurhash==1.0.16",
+        "numpy==2.4.6",
+        "packaging==26.4",
+        "pandas==2.3.3",
+        "phonenumbers==9.0.46",
+        "pip==25.0.1",
+        "preshed==3.0.13",
+        "presidio_analyzer==2.2.366",
+        "presidio_anonymizer==2.2.366",
+        "presidio_structured==0.0.10",
+        "psutil==7.2.2",
+        "pycparser==3.12",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "regex==2026.12.19",
+        "requests-file==3.0.1",
+        "requests==2.34.2",
+        "rich==15.0.0",
+        "setuptools==84.2.1",
+        "shellingham==1.5.4",
+        "smart_open==10.0.6",
+        "spacy-legacy==3.0.12",
+        "spacy-loggers==1.0.5",
+        "spacy==3.8.21",
+        "srsly==2.5.6",
+        "thinc==10.0.0",
+        "tldextract==5.4.0",
+        "tqdm==4.70.2",
+        "truststore==0.10.5",
+        "typer==0.29.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "urllib3==2.8.1",
+        "wasabi==1.1.3",
+        "weasel==1.1.0",
+        "wrapt==2.5.2"
+      ],
+      "peak_sampled_rss_mib": 129.81,
+      "min_sampled_system_available_gib": 3.667,
+      "process_wall_seconds": 2.2180000000007567,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 5
+    },
+    {
+      "engine": "privyrex",
+      "stage": "transformation",
+      "schema": "opaque",
+      "family": "legacy",
+      "rows": 1000,
+      "columns": 15,
+      "seed": 42,
+      "python": "3.12.10",
+      "cpu_seconds": 0.0,
+      "dataset_sha256": "3f031a78d5c462fafe7ad669e97a50486f1d36ca278fc0e2e933d88322b4c3ca",
+      "versions": {
+        "pandas": "2.3.3",
+        "psutil": "7.2.2",
+        "privyrex": "0.5.0b3"
+      },
+      "init_seconds": 0.04118019999987155,
+      "elapsed_seconds": 0.007083799999236362,
+      "rows_per_second": 141167.17017812483,
+      "cells_per_second": 2117507.5526718725,
+      "verified_equivalent_output": true,
+      "transformed_cells": 3000,
+      "transformed_cells_per_second": 423501.51053437445,
+      "worker_wall_seconds": 0.5363211000003503,
+      "resolved_packages": [
+        "PyYAML==6.0.5",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "pip==25.0.1",
+        "privyrex==0.5.0b3",
+        "psutil==7.2.2",
+        "python-dateutil==4.0.0",
+        "pytz==2026.6",
+        "tzdata==2026.6"
+      ],
+      "peak_sampled_rss_mib": 72.15,
+      "min_sampled_system_available_gib": 3.732,
+      "process_wall_seconds": 0.7970000000004802,
+      "rss_sample_interval_seconds": 0.05,
+      "repeat": 5
+    }
+  ],
+  "summary": [
+    {
+      "family": "legacy",
+      "schema": "named",
+      "stage": "discovery",
+      "engine": "presidio",
+      "rows": 1000,
+      "seed": 42,
+      "columns": 15,
+      "dataset_sha256": "c26697391666a5e7c6670117197b61ffd8a733b263f2bf1df003eb36f38471fa",
+      "repeats": 5,
+      "elapsed_seconds_median": 64.39869069999986,
+      "rows_per_second_median": 15.528266011780921,
+      "cells_per_second_median": 232.92399017671383,
+      "cpu_seconds_median": 62.234375,
+      "init_seconds_median": 1.5463516999989224,
+      "process_wall_seconds_median": 67.65699999999924,
+      "peak_sampled_rss_mib_median": 188.5,
+      "elapsed_seconds_min": 42.6902753000013,
+      "elapsed_seconds_max": 82.80956160000096,
+      "stable_predictions": true,
+      "binary_all_precision": 0.6666666666666666,
+      "binary_all_recall": 1.0,
+      "binary_all_f1": 0.8,
+      "binary_all_tp": 8,
+      "binary_all_fp": 4,
+      "binary_all_fn": 0,
+      "typed_common_precision": 0.8,
+      "typed_common_recall": 1.0,
+      "typed_common_f1": 0.8888888888888888,
+      "typed_common_tp": 4,
+      "typed_common_fp": 1,
+      "typed_common_fn": 0,
+      "typed_all_precision": 0.5,
+      "typed_all_recall": 0.75,
+      "typed_all_f1": 0.6,
+      "typed_all_tp": 6,
+      "typed_all_fp": 6,
+      "typed_all_fn": 2,
+      "tn_columns": 3
+    },
+    {
+      "family": "legacy",
+      "schema": "named",
+      "stage": "discovery",
+      "engine": "privyrex",
+      "rows": 1000,
+      "seed": 42,
+      "columns": 15,
+      "dataset_sha256": "c26697391666a5e7c6670117197b61ffd8a733b263f2bf1df003eb36f38471fa",
+      "repeats": 5,
+      "elapsed_seconds_median": 0.11210879999998724,
+      "rows_per_second_median": 8919.906376663686,
+      "cells_per_second_median": 133798.5956499553,
+      "cpu_seconds_median": 0.109375,
+      "init_seconds_median": 0.04144139999880281,
+      "process_wall_seconds_median": 0.9220000000004802,
+      "peak_sampled_rss_mib_median": 70.5,
+      "elapsed_seconds_min": 0.11097309999968274,
+      "elapsed_seconds_max": 0.13402230000065174,
+      "stable_predictions": true,
+      "binary_all_precision": 0.8888888888888888,
+      "binary_all_recall": 1.0,
+      "binary_all_f1": 0.9411764705882353,
+      "binary_all_tp": 8,
+      "binary_all_fp": 1,
+      "binary_all_fn": 0,
+      "typed_common_precision": 0.8,
+      "typed_common_recall": 1.0,
+      "typed_common_f1": 0.8888888888888888,
+      "typed_common_tp": 4,
+      "typed_common_fp": 1,
+      "typed_common_fn": 0,
+      "typed_all_precision": 0.8888888888888888,
+      "typed_all_recall": 1.0,
+      "typed_all_f1": 0.9411764705882353,
+      "typed_all_tp": 8,
+      "typed_all_fp": 1,
+      "typed_all_fn": 0,
+      "tn_columns": 6
+    },
+    {
+      "family": "legacy",
+      "schema": "named",
+      "stage": "transformation",
+      "engine": "presidio",
+      "rows": 1000,
+      "seed": 42,
+      "columns": 15,
+      "dataset_sha256": "7f35eb9c8275e431eac854a9e6a5e48bcce2d4317207c4f964a0491a88d70c36",
+      "repeats": 5,
+      "elapsed_seconds_median": 0.01752219999980298,
+      "rows_per_second_median": 57070.45918955634,
+      "cells_per_second_median": 856056.8878433451,
+      "cpu_seconds_median": 0.015625,
+      "init_seconds_median": 1.2569476999997278,
+      "process_wall_seconds_median": 2.1560000000008586,
+      "peak_sampled_rss_mib_median": 129.86,
+      "elapsed_seconds_min": 0.016826499999297084,
+      "elapsed_seconds_max": 0.018343499999900814,
+      "verified_equivalent_output": true
+    },
+    {
+      "family": "legacy",
+      "schema": "named",
+      "stage": "transformation",
+      "engine": "privyrex",
+      "rows": 1000,
+      "seed": 42,
+      "columns": 15,
+      "dataset_sha256": "7f35eb9c8275e431eac854a9e6a5e48bcce2d4317207c4f964a0491a88d70c36",
+      "repeats": 5,
+      "elapsed_seconds_median": 0.007080699999278295,
+      "rows_per_second_median": 141228.97455081076,
+      "cells_per_second_median": 2118434.618262161,
+      "cpu_seconds_median": 0.015625,
+      "init_seconds_median": 0.041038200000912184,
+      "process_wall_seconds_median": 0.75,
+      "peak_sampled_rss_mib_median": 72.56,
+      "elapsed_seconds_min": 0.006949499998881947,
+      "elapsed_seconds_max": 0.00728019999951357,
+      "verified_equivalent_output": true
+    },
+    {
+      "family": "legacy",
+      "schema": "opaque",
+      "stage": "discovery",
+      "engine": "presidio",
+      "rows": 1000,
+      "seed": 42,
+      "columns": 15,
+      "dataset_sha256": "94c99311e6acb6d945dbf5d1a115daba6236a10dd0da955d06ed8e14f598eba4",
+      "repeats": 5,
+      "elapsed_seconds_median": 73.74057250000078,
+      "rows_per_second_median": 13.561055550524637,
+      "cells_per_second_median": 203.41583325786956,
+      "cpu_seconds_median": 71.078125,
+      "init_seconds_median": 1.6855104999995092,
+      "process_wall_seconds_median": 77.07799999999952,
+      "peak_sampled_rss_mib_median": 188.32,
+      "elapsed_seconds_min": 48.84627120000005,
+      "elapsed_seconds_max": 83.15934329999982,
+      "stable_predictions": true,
+      "binary_all_precision": 0.6666666666666666,
+      "binary_all_recall": 1.0,
+      "binary_all_f1": 0.8,
+      "binary_all_tp": 8,
+      "binary_all_fp": 4,
+      "binary_all_fn": 0,
+      "typed_common_precision": 0.8,
+      "typed_common_recall": 1.0,
+      "typed_common_f1": 0.8888888888888888,
+      "typed_common_tp": 4,
+      "typed_common_fp": 1,
+      "typed_common_fn": 0,
+      "typed_all_precision": 0.5,
+      "typed_all_recall": 0.75,
+      "typed_all_f1": 0.6,
+      "typed_all_tp": 6,
+      "typed_all_fp": 6,
+      "typed_all_fn": 2,
+      "tn_columns": 3
+    },
+    {
+      "family": "legacy",
+      "schema": "opaque",
+      "stage": "discovery",
+      "engine": "privyrex",
+      "rows": 1000,
+      "seed": 42,
+      "columns": 15,
+      "dataset_sha256": "94c99311e6acb6d945dbf5d1a115daba6236a10dd0da955d06ed8e14f598eba4",
+      "repeats": 5,
+      "elapsed_seconds_median": 0.12702879999960714,
+      "rows_per_second_median": 7872.230549317105,
+      "cells_per_second_median": 118083.45823975657,
+      "cpu_seconds_median": 0.125,
+      "init_seconds_median": 0.047452400000111084,
+      "process_wall_seconds_median": 0.9220000000004802,
+      "peak_sampled_rss_mib_median": 70.43,
+      "elapsed_seconds_min": 0.11955479999960517,
+      "elapsed_seconds_max": 0.14556699999957345,
+      "stable_predictions": true,
+      "binary_all_precision": 0.875,
+      "binary_all_recall": 0.875,
+      "binary_all_f1": 0.875,
+      "binary_all_tp": 7,
+      "binary_all_fp": 1,
+      "binary_all_fn": 1,
+      "typed_common_precision": 0.8,
+      "typed_common_recall": 1.0,
+      "typed_common_f1": 0.8888888888888888,
+      "typed_common_tp": 4,
+      "typed_common_fp": 1,
+      "typed_common_fn": 0,
+      "typed_all_precision": 0.875,
+      "typed_all_recall": 0.875,
+      "typed_all_f1": 0.875,
+      "typed_all_tp": 7,
+      "typed_all_fp": 1,
+      "typed_all_fn": 1,
+      "tn_columns": 6
+    },
+    {
+      "family": "legacy",
+      "schema": "opaque",
+      "stage": "transformation",
+      "engine": "presidio",
+      "rows": 1000,
+      "seed": 42,
+      "columns": 15,
+      "dataset_sha256": "3f031a78d5c462fafe7ad669e97a50486f1d36ca278fc0e2e933d88322b4c3ca",
+      "repeats": 5,
+      "elapsed_seconds_median": 0.01783890000115207,
+      "rows_per_second_median": 56057.268101475885,
+      "cells_per_second_median": 840859.0215221383,
+      "cpu_seconds_median": 0.015625,
+      "init_seconds_median": 1.2543281999987812,
+      "process_wall_seconds_median": 2.20299999999952,
+      "peak_sampled_rss_mib_median": 129.73,
+      "elapsed_seconds_min": 0.016852700000526966,
+      "elapsed_seconds_max": 0.02060659999915515,
+      "verified_equivalent_output": true
+    },
+    {
+      "family": "legacy",
+      "schema": "opaque",
+      "stage": "transformation",
+      "engine": "privyrex",
+      "rows": 1000,
+      "seed": 42,
+      "columns": 15,
+      "dataset_sha256": "3f031a78d5c462fafe7ad669e97a50486f1d36ca278fc0e2e933d88322b4c3ca",
+      "repeats": 5,
+      "elapsed_seconds_median": 0.007092200001352467,
+      "rows_per_second_median": 140999.97177311726,
+      "cells_per_second_median": 2114999.576596759,
+      "cpu_seconds_median": 0.0,
+      "init_seconds_median": 0.04143629999998666,
+      "process_wall_seconds_median": 0.8130000000001019,
+      "peak_sampled_rss_mib_median": 72.03,
+      "elapsed_seconds_min": 0.0070071999998617684,
+      "elapsed_seconds_max": 0.0072774999989633216,
+      "verified_equivalent_output": true
+    }
+  ]
+}
