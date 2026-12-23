@@ -9,15 +9,15 @@
 - Threat model extension: reports expose column names, counts and candidate categories; treat them as restricted metadata. Input data exists in process memory. Do not run untrusted custom detectors, which can execute arbitrary code. No samples in report or detector error message; Python debuggers/tracebacks with local-variable capture can still expose data. No guarantee against memory inspection or malicious callers.
 - Conservative policy draft suppresses every column, including unknowns; human review needed before using keep or HMAC. No formal anonymization or privacy guarantee. Core's existing scalar and ASCII column constraints remain. No free-text/NER, random sampling, nested detection, automated risk score, or production security review.
 
-## Discovery Core (P1, unreleased)
+## Discovery Core (P1)
 
 - Adds ninth built-in candidate type, `IP_ADDRESS`: strict whole-cell IPv4/IPv6 literals via Python's standard library, including IPv4-mapped IPv6. CIDR, scoped IPv6, bracketed host/port, URLs and lists are not matched. A dotted software version can be indistinguishable from an IPv4 address; a match does not establish personal-data status.
 - Recognizes explicit network-address headers (for example `ip_address`, `IPAddress`, `client_ip`) without confusing network or explicit email-address phrases with a physical-address hint. Independent physical-address hints elsewhere in a column name remain candidates.
 - Recognizes camelCase/acronym header boundaries and normalizes repeated underscores. For built-in EMAIL/PHONE only, specific terminal metadata suffixes (for example `status`, `verified`, `delivery_status`, `count`) no longer count as standalone header evidence. Whole-cell value matches always remain candidates. Custom detector hint behavior is unchanged apart from normalization.
-- The report schema and conservative suppress-everything policy stay unchanged. An unknown or metadata-like status column is not certified safe. Semantic detection of names, physical addresses and birth dates is not implemented in P1.
+- The report schema and conservative suppress-everything policy stay unchanged. An unknown or metadata-like status column is not certified safe. Semantic detection of names, physical addresses and birth dates arrives in P2 below.
 
 
-## Semantic Discovery (P2, unreleased)
+## Semantic Discovery (P2)
 
 - Adds whole-cell PERSON_NAME and ADDRESS value evidence, including for opaque column names. PERSON_NAME uses a finite starter lexicon of common Russian, Kazakh and English given names (including selected transliterations), capitalization, Unicode script, name shape and limited surname/patronymic cues. It misses unfamiliar names, lowercase names, initials and unsupported scripts. Business names and ordinary phrases can still collide. It is not NER or identity verification.
 - ADDRESS requires a recognizable street designator and a house number in selected English, Russian or Kazakh address forms. It does not geocode or verify addresses; city-only, postcode-only, many international forms, abbreviations and free text are unsupported. A public or business address can match.
@@ -27,7 +27,7 @@
 - The original deterministic synthetic-v1 fixture is used for a P1/P2 column-level A/B regression, not an independent real-world accuracy estimate. Date-only recall is intentionally incomplete in opaque schemas. No comparative claim against Presidio follows from this regression.
 
 
-## Context-aware Discovery (P3, unreleased)
+## Context-aware Discovery (P3)
 
 Context is a second, opt-in view over the existing findings, not a filtering or
 release-authorization step. The default `to_dict()` and `summary()` structure
@@ -78,7 +78,7 @@ moving a candidate to conflict review is not removing a false positive, and
 the standard queue alone can omit true PII.
 
 
-## Custom Detector Foundation (P4, unreleased)
+## Custom Detector Foundation (P4)
 
 Community supports caller-supplied, trusted synchronous Python predicates via
 the existing public `Detector` class, with an additive registration mode:

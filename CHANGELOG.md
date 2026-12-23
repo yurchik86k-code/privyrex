@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased - Custom Detector Foundation P4
+## 0.5.0b3 — Discovery beta
+
+Four additive discovery improvements, with the existing conservative review
+requirements and transformation contracts retained. No new runtime dependencies.
+
+### Custom Detector Foundation P4
 
 - Add trusted Python detectors through an additive API without replacing built-in detectors.
 - Support the same additive option in PostgreSQL and ClickHouse discovery.
@@ -8,27 +13,33 @@
 - Keep legacy explicit replacement, aggregate-only context reports and conservative drafts.
 - Sanitize callback failures, add a synthetic demo and regression coverage.
 
-## Unreleased - Context-aware Discovery P3
+### Context-aware Discovery P3
 
 - Add opt-in, explainable context evidence and two review queues without dropping original candidates.
 - Recognize narrow business identifier/name conflicts, personal-subject cues and identifier metadata.
 - Extend role-specific name and personal identifier schema hints, including selected RU/KZ aliases.
 - Preserve default report structure, existing detectors, suppress-all policies and runtime dependencies.
 
-## Unreleased - Semantic Discovery P2
+### Semantic Discovery P2
 
 - Add dependency-free whole-cell name and postal-address candidates for selected RU/KZ/EN forms.
 - Add context-gated birth-date validation, including native date values in recognized DOB columns.
 - Preserve report structure, conservative policy drafts, P1 detection and privacy transformation APIs.
 - Document finite heuristic coverage and add focused synthetic regression cases.
 
-## Unreleased - Discovery Core P1
+### Discovery Core P1
 
 - Add strict IPv4/IPv6 whole-cell candidate detection without new dependencies.
 - Disambiguate IP, email-address and physical-address header hints, normalize acronyms and
   reduce false header-only email/phone findings for explicit metadata fields.
 - Preserve real value matches, custom detectors, conservative drafts and
   transformation APIs. Add targeted regression coverage.
+
+### Release validation
+
+- Include all P1–P4 discovery modules in artifact validation and run the
+  custom detector demo both in regression QA and from the installed wheel.
+- Document synthetic benchmark scope and extension trust boundaries.
 
 ## 0.5.0b2 - Documentation polish
 

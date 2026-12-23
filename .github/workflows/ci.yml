@@ -33,6 +33,7 @@ jobs:
         run: |
           python examples/demo.py
           python examples/discovery_demo.py
+          python examples/custom_detector_demo.py
   release-check:
     needs: [tests, database-labs]
     runs-on: ubuntu-latest

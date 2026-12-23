@@ -70,6 +70,9 @@ p=PrivacyEngine.from_dict({{'policy_id':'wheel.smoke','version':'1','columns':{{
 assert p.transform_records([{{'x':'synthetic'}}]).data==[{{'x':None}}]
 print('ISOLATED INSTALLED WHEEL: PASS')
 """],env=env,cwd=tmp)
+        # Run the P3/P4 context/custom-detector demo against the installed wheel,
+        # not an editable checkout or PYTHONPATH.
+        run([smoke,"-I",ROOT/"examples/custom_detector_demo.py"],env=env,cwd=tmp)
         # Audit the exact installed runtime/test dependency snapshot, excluding
         # the unpublished editable project; do not re-resolve or download it.
         run([tool,"-m","pip_audit","--strict","--no-deps","--disable-pip",

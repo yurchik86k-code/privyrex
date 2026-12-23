@@ -7,11 +7,15 @@ import sys
 import tarfile
 import zipfile
 
-VERSION = "0.5.0b2"
-REQUIRED = {"README.md", "LICENSE", "pyproject.toml", "SECURITY.md", "CHANGELOG.md"}
+VERSION = "0.5.0b3"
+REQUIRED = {"README.md", "LICENSE", "pyproject.toml", "SECURITY.md", "CHANGELOG.md",
+            "docs/API.md", "docs/DISCOVERY.md", "docs/THREAT_MODEL.md",
+            "docs/QA_v0.5.0b3.md", "docs/RELEASE.md", "examples/custom_detector_demo.py",
+            "tests/test_discovery_p1.py", "tests/test_discovery_p2.py",
+            "tests/test_discovery_p3.py", "tests/test_discovery_p4.py"}
 PACKAGE = {"__init__.py", "engine.py", "policy.py", "transforms.py", "keys.py",
            "errors.py", "discovery.py", "detectors.py", "columnar.py", "parquet.py",
-           "postgres.py", "clickhouse.py"}
+           "postgres.py", "clickhouse.py", "semantic.py", "context.py"}
 
 
 def check(condition, message):
@@ -50,7 +54,7 @@ def verify(dist):
         names = z.namelist()
         check(z.testzip() is None and len(names) == len(set(names)), "Invalid wheel")
         safe_names(names)
-        check({"privyrex/"+n for n in PACKAGE} <= set(names), "Missing wheel package files")
+        check({"privyrex/"+n for n in PACKAGE} == {n for n in names if n.startswith("privyrex/") and not n.endswith("/")}, "Unexpected or missing wheel package files")
         info = f"privyrex-{VERSION}.dist-info/"
         check(info+"licenses/LICENSE" in names, "Missing wheel license")
         check(all(n.startswith(("privyrex/", info)) for n in names), "Unexpected wheel content")
@@ -63,7 +67,7 @@ def verify(dist):
         base=f"privyrex-{VERSION}/"
         check(all(n.startswith(base) or n==base.rstrip("/") for n in names), "Wrong sdist root")
         check({base+n for n in REQUIRED} <= set(names), "Missing sdist project files")
-        check({base+"src/privyrex/"+n for n in PACKAGE} <= set(names), "Missing sdist package files")
+        check({base+"src/privyrex/"+n for n in PACKAGE} == {m.name for m in members if m.isfile() and m.name.startswith(base+"src/privyrex/")}, "Unexpected or missing sdist package files")
         metadata(z.extractfile(base+"PKG-INFO").read())
         # Candidate artifacts must contain identical executable package code.
         with zipfile.ZipFile(wheel) as w:

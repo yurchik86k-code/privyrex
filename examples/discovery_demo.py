@@ -1,4 +1,5 @@
 """Synthetic discovery and human-reviewed policy workflow, no raw values printed."""
+import privyrex
 import json
 import pandas as pd
 from privyrex import PIIScanner, PrivacyEngine
@@ -13,7 +14,7 @@ def main():
         'amount':[100,200],
     })
     report=PIIScanner().scan_pandas(frame)
-    print('Privyrex v0.5.0b2 | synthetic discovery')
+    print(f'Privyrex v{privyrex.__version__} | synthetic discovery')
     print(json.dumps(report.summary(),indent=2,ensure_ascii=True))
     print(report.generate_yaml())
     rules=report.generate_policy()
