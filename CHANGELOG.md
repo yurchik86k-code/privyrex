@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased - Context-aware Discovery P3
+
+- Add opt-in, explainable context evidence and two review queues without dropping original candidates.
+- Recognize narrow business identifier/name conflicts, personal-subject cues and identifier metadata.
+- Extend role-specific name and personal identifier schema hints, including selected RU/KZ aliases.
+- Preserve default report structure, existing detectors, suppress-all policies and runtime dependencies.
+
 ## Unreleased - Semantic Discovery P2
 
 - Add dependency-free whole-cell name and postal-address candidates for selected RU/KZ/EN forms.

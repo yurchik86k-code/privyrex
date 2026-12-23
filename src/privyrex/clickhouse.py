@@ -84,8 +84,8 @@ class ClickHouseDiscovery:
     _sample: ScanReport = field(repr=False)
     sample_limit: int
 
-    def summary(self):
-        result = self._sample.summary()
+    def summary(self, *, include_context=False):
+        result = self._sample.summary(include_context=include_context)
         result.update(total_rows=None, sampling="unordered_sample", sample_limit=self.sample_limit)
         return result
 

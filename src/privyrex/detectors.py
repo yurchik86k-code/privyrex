@@ -135,9 +135,15 @@ DEFAULT_DETECTORS = (
 HEADER_ONLY = {
     'PERSON_NAME': ('full_name','first_name','last_name','fio','фио','имя','фамилия','аты_жөні',
                     'person_name','customer_name','given_name','family_name','surname','middle_name',
-                    'patronymic','отчество','тегі','есімі','әкесінің_аты'),
+                    'patronymic','отчество','тегі','есімі','әкесінің_аты',
+                    'client_name','patient_name','employee_name','student_name','member_name',
+                    'subscriber_name','имя_клиента','фио_пациента','клиенттің_аты'),
     'ADDRESS': ('address','home_address','адрес','мекенжай','почтовый_адрес','тұрғылықты_мекенжай'),
-    'PERSON_ID': ('customer_id','user_id','person_id','passport','passport_number','паспорт'),
+    'PERSON_ID': ('customer_id','user_id','person_id','passport','passport_number','паспорт',
+                  'client_id','patient_id','employee_id','student_id','member_id',
+                  'subscriber_id','driver_id','contact_id','customer_key','person_key',
+                  'идентификатор_клиента','идентификатор_пациента','табельный_номер',
+                  'клиент_идентификаторы','қызметкер_нөмірі'),
     'BIRTH_DATE': ('birth_date','date_of_birth','dob','дата_рождения','birthdate','dateofbirth',
                    'birthday','день_рождения','туған_күні','туған_күн'),
 }

@@ -8,6 +8,7 @@ import re
 import sys
 import yaml
 from .detectors import Detector, DEFAULT_DETECTORS, HEADER_ONLY, IP_ADDRESS_PHRASES, SEMANTIC_DETECTORS
+from .context import explain_context
 from .errors import DataError, PolicyError
 from .policy import Policy
 
@@ -93,8 +94,8 @@ class ScanReport:
     sampled_rows: int
     columns: tuple[ColumnScan,...]
 
-    def to_dict(self):
-        return {'total_rows':self.total_rows,'sampled_rows':self.sampled_rows,
+    def to_dict(self, *, include_context=False):
+        result = {'total_rows':self.total_rows,'sampled_rows':self.sampled_rows,
                 'sampling':'first_rows','review_required':True,
                 'columns':[{'name':c.name,'status':c.status,'scanned_values':c.scanned_values,
                             'eligible_values':c.eligible_values,'skipped_values':c.skipped_values,
@@ -102,8 +103,13 @@ class ScanReport:
                             'findings':[{'kind':f.kind,'matches':f.matches,'header_hint':f.header_hint,
                                          'match_rate':f.match_rate} for f in c.findings]} for c in self.columns]}
 
-    def summary(self):
-        return self.to_dict()
+        if include_context:
+            for entry, column in zip(result['columns'], self.columns, strict=True):
+                entry['context'] = explain_context(_header(column.name), column.findings)
+        return result
+
+    def summary(self, *, include_context=False):
+        return self.to_dict(include_context=include_context)
 
     def generate_policy(self, policy_id='discovery.draft', version='1'):
         """Conservative draft: all fields suppressed, even unknown ones. No auto keep."""

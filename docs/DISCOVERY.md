@@ -25,3 +25,54 @@
 - Header-only fallback for custom detector configurations remains, including additional semantic aliases. Explicit terminal metadata suffixes no longer establish standalone hints for the three default semantic detectors. Names and address values can still match despite these suffixes. Birth-date detection deliberately requires the header hint. Reports retain the same structure; built-in semantic findings with eligible values report measured match rates (including 0.0), rather than a header-only null rate.
 - No new runtime dependencies, network, model downloads or value samples in reports. Candidate labels are heuristic; an unknown column is not certified safe. The generated policy continues to suppress every column pending review.
 - The original deterministic synthetic-v1 fixture is used for a P1/P2 column-level A/B regression, not an independent real-world accuracy estimate. Date-only recall is intentionally incomplete in opaque schemas. No comparative claim against Presidio follows from this regression.
+
+
+## Context-aware Discovery (P3, unreleased)
+
+Context is a second, opt-in view over the existing findings, not a filtering or
+release-authorization step. The default `to_dict()` and `summary()` structure
+is unchanged. PostgreSQL and ClickHouse discovery results accept
+`summary(include_context=True)` and retain unordered-sample metadata. Extended role-specific aliases can add schema candidates:
+`patient_id`, `employee_id`, `student_id`, `client_id`, `patient_name`,
+`employee_name` and selected RU/KZ equivalents. A personal identifier hint is
+schema evidence only; arbitrary identifier values have no validation rule.
+No new default value detector or dependency is introduced.
+
+`report.to_dict(include_context=True)` adds a `context` object to each column,
+with `standard_kinds`, `conflict_kinds`, `findings` (kind, review_queue and
+explainable signals), `multiple_candidates` and `review_required`. The union
+of both queues is exactly the original findings; unknown columns also require
+review before release. Neither queue implies a security severity level or a
+safe/unsafe classification.
+
+For example, a public card-test value in a column named `reference_code` retains
+its PAYMENT_CARD finding but is placed in the `context_conflict` queue because
+its name suggests a business identifier. A product or company name resembling a
+personal name is treated similarly. Narrow normalized terminal phrases are used
+rather than arbitrary substrings. An explicit matching kind hint or a recognized
+personal-subject token takes precedence over these business-context rules.
+Schema-only PERSON_ID hints with explicit metadata suffixes are also flagged
+for conflict review. Unknown or opaque headers do not establish business
+context. Multiple candidate classes indicate coexistence at the column level,
+not necessarily overlap on the same row; none is silently resolved. A false
+or misleading column name can place actual PII in the conflict queue, so
+both queues **must** be reviewed, not just standard findings.
+
+```python
+report = PIIScanner().scan_records([
+    {"order_id": "4111111111111111", "patient_id": "SYNTH-A001"},
+])
+for column in report.to_dict(include_context=True)["columns"]:
+    print(column["name"], column["context"])
+# Still a suppress-all draft; no release permission is implied.
+draft = report.generate_policy()
+```
+
+The context view consumes only existing aggregate findings and normalized
+column names, not input values. Its signals are deterministic explanations,
+not confidence scores. Reports remain sensitive metadata. DOB inference still
+requires explicit context; no automatic inference of identity, semantic safety,
+cross-table relationships, compliance or re-identification risk is provided.
+Raw candidate metrics and review-queue-only metrics must be distinguished:
+moving a candidate to conflict review is not removing a false positive, and
+the standard queue alone can omit true PII.
