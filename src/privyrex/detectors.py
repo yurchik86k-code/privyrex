@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from collections.abc import Callable
 import re
 import ipaddress
+from .semantic import person_name, postal_address, birth_date_value
 
 
 def digits(s, n):
@@ -132,8 +133,19 @@ DEFAULT_DETECTORS = (
 )
 # Schema hints alone never prove that values belong to this class.
 HEADER_ONLY = {
-    'PERSON_NAME': ('full_name','first_name','last_name','fio','фио','имя','фамилия','аты_жөні'),
-    'ADDRESS': ('address','home_address','адрес','мекенжай'),
+    'PERSON_NAME': ('full_name','first_name','last_name','fio','фио','имя','фамилия','аты_жөні',
+                    'person_name','customer_name','given_name','family_name','surname','middle_name',
+                    'patronymic','отчество','тегі','есімі','әкесінің_аты'),
+    'ADDRESS': ('address','home_address','адрес','мекенжай','почтовый_адрес','тұрғылықты_мекенжай'),
     'PERSON_ID': ('customer_id','user_id','person_id','passport','passport_number','паспорт'),
-    'BIRTH_DATE': ('birth_date','date_of_birth','dob','дата_рождения'),
+    'BIRTH_DATE': ('birth_date','date_of_birth','dob','дата_рождения','birthdate','dateofbirth',
+                   'birthday','день_рождения','туған_күні','туған_күн'),
 }
+
+# Retain HEADER_ONLY as fallback when callers supply their own detector tuple.
+SEMANTIC_DETECTORS = (
+    Detector('PERSON_NAME',person_name,HEADER_ONLY['PERSON_NAME']),
+    Detector('ADDRESS',postal_address,HEADER_ONLY['ADDRESS']),
+    Detector('BIRTH_DATE',birth_date_value,HEADER_ONLY['BIRTH_DATE']),
+)
+DEFAULT_DETECTORS += SEMANTIC_DETECTORS
