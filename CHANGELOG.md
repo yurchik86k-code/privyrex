@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased - Discovery Core P1
+
+- Add strict IPv4/IPv6 whole-cell candidate detection without new dependencies.
+- Disambiguate IP, email-address and physical-address header hints, normalize acronyms and
+  reduce false header-only email/phone findings for explicit metadata fields.
+- Preserve real value matches, custom detectors, conservative drafts and
+  transformation APIs. Add targeted regression coverage.
+
 ## 0.5.0b2 - Documentation polish
 
 - Fix documentation URLs in package descriptions.
