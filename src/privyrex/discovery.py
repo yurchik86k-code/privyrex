@@ -3,9 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from collections.abc import Mapping
 import math
+from datetime import date, datetime
 import re
+import sys
 import yaml
-from .detectors import Detector, DEFAULT_DETECTORS, HEADER_ONLY, IP_ADDRESS_PHRASES
+from .detectors import Detector, DEFAULT_DETECTORS, HEADER_ONLY, IP_ADDRESS_PHRASES, SEMANTIC_DETECTORS
 from .errors import DataError, PolicyError
 from .policy import Policy
 
@@ -38,7 +40,7 @@ _NON_POSTAL_PHRASES = tuple(sorted({_header(a) for a in IP_ADDRESS_PHRASES +
                                 key=len,reverse=True))
 
 
-def _address_hint(name, aliases):
+def _address_hint(name, aliases, *, metadata_suffixes=()):
     # Remove explicit network/electronic-address phrases, not independent physical-address
     # cues elsewhere in the same header (e.g. ip_address_home_address).
     header = '_'+_header(name)+'_'
@@ -46,13 +48,17 @@ def _address_hint(name, aliases):
         pattern = '_'+phrase+'_'
         while pattern in header:
             header = header.replace(pattern,'_')
-    return _hint(header,aliases)
+    return _hint(header,aliases,metadata_suffixes=metadata_suffixes)
 
 
 def _detector_hint(name, detector):
     # Metadata disambiguation applies only to built-in rules.
     if any(detector is d for d in DEFAULT_DETECTORS):
         if detector.kind in ('EMAIL','PHONE'):
+            return _hint(name,detector.aliases,metadata_suffixes=_CONTACT_METADATA_SUFFIXES)
+        if detector.kind == 'ADDRESS':
+            return _address_hint(name,detector.aliases,metadata_suffixes=_CONTACT_METADATA_SUFFIXES)
+        if detector.kind in ('PERSON_NAME','BIRTH_DATE'):
             return _hint(name,detector.aliases,metadata_suffixes=_CONTACT_METADATA_SUFFIXES)
         if detector.kind == 'IP_ADDRESS':
             return _header(name) == 'ip' or _hint(name,detector.aliases)
@@ -116,7 +122,8 @@ class PIIScanner:
             raise DataError('Invalid discovery limits.')
         self.max_rows,self.max_chars = max_rows,max_chars
         self.detectors = DEFAULT_DETECTORS if detectors is None else tuple(detectors)
-        kinds = set(HEADER_ONLY)
+        kinds = set(HEADER_ONLY) - {d.kind for d in self.detectors
+                                    if any(d is builtin for builtin in SEMANTIC_DETECTORS)}
         for d in self.detectors:
             if not isinstance(d,Detector) or type(d.kind) is not str or not re.fullmatch(r'[A-Z][A-Z0-9_]{0,63}',d.kind) or d.kind in kinds or not callable(d.matches) or type(d.aliases) is not tuple or any(type(a) is not str or not a for a in d.aliases):
                 raise DataError('Invalid discovery detector.')
@@ -128,6 +135,20 @@ class PIIScanner:
         if not columns or len(columns)>1024 or any(type(n) is not str or not n or len(n)>128 for n in columns) or len(set(columns))!=len(columns):
             raise DataError('Invalid discovery schema.')
         counts = [[0,0,0,[0]*len(self.detectors)] for _ in columns] # eligible, skipped, null, hits
+        # Compute header evidence once; birth dates require context, never infer
+        # DOB from calendar values in arbitrary columns.
+        hints = [[_detector_hint(name,d) for d in self.detectors] for name in columns]
+        date_idx = next((j for j,d in enumerate(self.detectors)
+                         if d is SEMANTIC_DETECTORS[2]),None)
+        birth_context = [date_idx is not None and h[date_idx] for h in hints]
+        plans = [tuple((j,d) for j,d in enumerate(self.detectors)
+                       if j != date_idx or birth_context[i])
+                 for i in range(len(columns))]
+        present_kinds = {d.kind for d in self.detectors}
+        # Accept an already-loaded pandas Timestamp even in Python records,
+        # without importing an optional dependency for record scans.
+        timestamp_type = getattr(pd if pd is not None else sys.modules.get("pandas"),
+                                 "Timestamp", None)
         sampled=0
         for row in rows:
             if len(row)!=len(columns):
@@ -141,6 +162,15 @@ class PIIScanner:
                     value=value.item()
                 if value is None or (type(value) is float and math.isnan(value)):
                     stats[2]+=1; continue
+                # Native SQL/Pandas date values are eligible only in explicitly
+                # recognized DOB columns. Datetimes with a time component are not.
+                if birth_context[i]:
+                    if type(value) is date:
+                        value=value.isoformat()
+                    elif type(value) is datetime or type(value) is timestamp_type:
+                        if not (value.hour or value.minute or value.second or value.microsecond or
+                                getattr(value,'nanosecond',0)):
+                            value=value.date().isoformat()
                 if type(value) is int and -10**self.max_chars < value < 10**self.max_chars:
                     value=str(value)
                 if type(value) is not str or len(value)>self.max_chars:
@@ -149,7 +179,7 @@ class PIIScanner:
                 if not s:
                     stats[1]+=1; continue
                 stats[0]+=1
-                for j,d in enumerate(self.detectors):
+                for j,d in plans[i]:
                     try:
                         hit=d.matches(s)
                         if type(hit) is not bool:
@@ -158,13 +188,14 @@ class PIIScanner:
                         raise DataError('Discovery detector failed.') from None
                     stats[3][j]+=int(hit)
         results=[]
-        for name,(eligible,skipped,nulls,hits) in zip(columns,counts,strict=True):
+        for name,(eligible,skipped,nulls,hits),column_hints in zip(columns,counts,hints,strict=True):
             found=[]
-            for d,n in zip(self.detectors,hits,strict=True):
-                hint=_detector_hint(name,d)
+            for d,n,hint in zip(self.detectors,hits,column_hints,strict=True):
                 if n or hint:
                     found.append(Finding(d.kind,n,hint,round(n/eligible,4) if eligible else None))
             for kind,aliases in HEADER_ONLY.items():
+                if kind in present_kinds:
+                    continue
                 hint = _address_hint(name,aliases) if kind == 'ADDRESS' else _hint(name,aliases)
                 if hint:
                     found.append(Finding(kind,0,True,None))

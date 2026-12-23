@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased - Semantic Discovery P2
+
+- Add dependency-free whole-cell name and postal-address candidates for selected RU/KZ/EN forms.
+- Add context-gated birth-date validation, including native date values in recognized DOB columns.
+- Preserve report structure, conservative policy drafts, P1 detection and privacy transformation APIs.
+- Document finite heuristic coverage and add focused synthetic regression cases.
+
 ## Unreleased - Discovery Core P1
 
 - Add strict IPv4/IPv6 whole-cell candidate detection without new dependencies.
