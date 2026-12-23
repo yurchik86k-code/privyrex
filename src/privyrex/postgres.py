@@ -76,8 +76,8 @@ class PostgresDiscovery:
     _sample: ScanReport = field(repr=False)
     sample_limit: int
 
-    def summary(self):
-        report = self._sample.summary()
+    def summary(self, *, include_context=False):
+        report = self._sample.summary(include_context=include_context)
         report["total_rows"] = None
         report["sampling"] = "unordered_sample"
         report["sample_limit"] = self.sample_limit

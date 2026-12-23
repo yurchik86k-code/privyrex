@@ -64,7 +64,12 @@ Equality/frequency and visible masked fragments may disclose information.
 `scan_pandas`. Use `summary()` for findings and `generate_yaml()` or
 `generate_policy()` for suppress-all drafts. Sampling is bounded and
 non-representative; absence of a finding is not proof of absence of PII.
-Read [DISCOVERY.md](DISCOVERY.md) for detection scope and caveats.
+For optional context evidence, call `report.to_dict(include_context=True)`
+or `report.summary(include_context=True)`. Both review queues retain their
+original findings; a conflict is not a non-PII classification. Defaults retain
+the prior report schema. PostgreSQL and ClickHouse discovery wrappers also
+accept `summary(include_context=True)`. Review unknowns as well before release. Read
+[DISCOVERY.md](DISCOVERY.md) for detection scope and caveats.
 
 ## Database adapters
 
