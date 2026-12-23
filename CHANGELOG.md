@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased - Custom Detector Foundation P4
+
+- Add trusted Python detectors through an additive API without replacing built-in detectors.
+- Support the same additive option in PostgreSQL and ClickHouse discovery.
+- Validate extension collection sizes, kind collisions, alias bounds and synchronous predicates.
+- Keep legacy explicit replacement, aggregate-only context reports and conservative drafts.
+- Sanitize callback failures, add a synthetic demo and regression coverage.
+
 ## Unreleased - Context-aware Discovery P3
 
 - Add opt-in, explainable context evidence and two review queues without dropping original candidates.

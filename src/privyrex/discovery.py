@@ -2,6 +2,8 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from collections.abc import Mapping
+from itertools import islice
+import inspect
 import math
 from datetime import date, datetime
 import re
@@ -122,20 +124,89 @@ class ScanReport:
         return '# REVIEW REQUIRED: conservative draft; no automatic release authorization.\n'+yaml.safe_dump(self.generate_policy(policy_id,version),sort_keys=False,allow_unicode=True)
 
 
+_MAX_DETECTORS = 64
+_MAX_CUSTOM_ALIASES = 64
+_MAX_ALIAS_CHARS = 128
+
+
+def _bounded_detectors(items, limit):
+    # Consume at most one beyond the limit, even for an infinite iterable.
+    try:
+        values = tuple(islice(iter(items), limit + 1))
+    except Exception:
+        values = None
+    if values is None:
+        raise DataError('Invalid discovery detector collection.')
+    if len(values) > limit:
+        raise DataError('Too many discovery detectors.')
+    return values
+
+
+def _validate_additive_detector(detector):
+    # Stronger limits for the new extension API, without narrowing the
+    # previously supported explicit replacement API.
+    if any(len(alias) > _MAX_ALIAS_CHARS or not _header(alias)
+           for alias in detector.aliases):
+        raise DataError('Invalid custom detector alias.')
+    if len({_header(alias) for alias in detector.aliases}) != len(detector.aliases):
+        raise DataError('Duplicate custom detector alias.')
+    predicate = detector.matches
+    # Reject ordinary async/generator functions and callable objects with
+    # such methods at configuration time. All results are still checked.
+    try:
+        nonsynchronous = any(
+            inspect.iscoroutinefunction(fn) or inspect.isasyncgenfunction(fn)
+            or inspect.isgeneratorfunction(fn)
+            for fn in (predicate, getattr(type(predicate), '__call__', None))
+        )
+    except Exception:
+        nonsynchronous = None
+    if nonsynchronous is None:
+        raise DataError('Invalid discovery detector.')
+    if nonsynchronous:
+        raise DataError('Custom detector must be synchronous.')
+
+
 class PIIScanner:
-    def __init__(self, *, max_rows=1000, max_chars=512, detectors=None):
+    def __init__(self, *, max_rows=1000, max_chars=512, detectors=None,
+                 extra_detectors=None):
+        """Defaults plus trusted extras, or the legacy explicit replacement.
+
+        Supply extra_detectors to preserve all default detectors. Passing both
+        collection arguments is ambiguous and rejected. No code is discovered
+        or loaded automatically.
+        """
         if type(max_rows) is not int or not 1<=max_rows<=100000 or type(max_chars) is not int or not 32<=max_chars<=4096:
             raise DataError('Invalid discovery limits.')
+        if detectors is not None and extra_detectors is not None:
+            raise DataError('Use either detectors or extra_detectors, not both.')
         self.max_rows,self.max_chars = max_rows,max_chars
-        self.detectors = DEFAULT_DETECTORS if detectors is None else tuple(detectors)
+        extra = ()
+        if extra_detectors is not None:
+            if isinstance(extra_detectors, (str, bytes, bytearray, Mapping)):
+                raise DataError('Invalid discovery detector collection.')
+            extra = _bounded_detectors(extra_detectors, _MAX_DETECTORS - len(DEFAULT_DETECTORS))
+            self.detectors = DEFAULT_DETECTORS + extra
+        elif detectors is None:
+            self.detectors = DEFAULT_DETECTORS
+        else:
+            self.detectors = _bounded_detectors(detectors, _MAX_DETECTORS)
         kinds = set(HEADER_ONLY) - {d.kind for d in self.detectors
                                     if any(d is builtin for builtin in SEMANTIC_DETECTORS)}
-        for d in self.detectors:
-            if not isinstance(d,Detector) or type(d.kind) is not str or not re.fullmatch(r'[A-Z][A-Z0-9_]{0,63}',d.kind) or d.kind in kinds or not callable(d.matches) or type(d.aliases) is not tuple or any(type(a) is not str or not a for a in d.aliases):
+        for index,d in enumerate(self.detectors):
+            if (not isinstance(d,Detector) or type(d.kind) is not str
+                    or not re.fullmatch(r'[A-Z][A-Z0-9_]{0,63}',d.kind)
+                    or d.kind in kinds or not callable(d.matches)
+                    or type(d.aliases) is not tuple):
                 raise DataError('Invalid discovery detector.')
+            additive = extra_detectors is not None and index >= len(DEFAULT_DETECTORS)
+            if additive and len(d.aliases) > _MAX_CUSTOM_ALIASES:
+                raise DataError('Too many custom detector aliases.')
+            if any(type(a) is not str or not a for a in d.aliases):
+                raise DataError('Invalid discovery detector.')
+            if additive:
+                _validate_additive_detector(d)
             kinds.add(d.kind)
-        if len(self.detectors)>64:
-            raise DataError('Too many discovery detectors.')
 
     def _scan(self, columns, rows, total, pd=None):
         if not columns or len(columns)>1024 or any(type(n) is not str or not n or len(n)>128 for n in columns) or len(set(columns))!=len(columns):
@@ -188,9 +259,11 @@ class PIIScanner:
                 for j,d in plans[i]:
                     try:
                         hit=d.matches(s)
-                        if type(hit) is not bool:
-                            raise TypeError
                     except Exception:
+                        hit=None
+                    # Raise outside the handler to avoid retaining a predicate
+                    # exception (which might contain a raw cell value) as context.
+                    if type(hit) is not bool:
                         raise DataError('Discovery detector failed.') from None
                     stats[3][j]+=int(hit)
         results=[]

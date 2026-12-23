@@ -76,3 +76,62 @@ cross-table relationships, compliance or re-identification risk is provided.
 Raw candidate metrics and review-queue-only metrics must be distinguished:
 moving a candidate to conflict review is not removing a false positive, and
 the standard queue alone can omit true PII.
+
+
+## Custom Detector Foundation (P4, unreleased)
+
+Community supports caller-supplied, trusted synchronous Python predicates via
+the existing public `Detector` class, with an additive registration mode:
+
+```python
+import re
+from privyrex import Detector, PIIScanner
+
+pattern = re.compile(r"PT-[0-9]{6}")
+patient_code = Detector(
+    "ORG_PATIENT_CODE",
+    lambda value: pattern.fullmatch(value) is not None,
+    ("patient_code", "код_пациента"),
+)
+report = PIIScanner(extra_detectors=[patient_code]).scan_records([
+    {"email": "demo@example.invalid", "field_01": "PT-000001"},
+])
+print(report.summary(include_context=True))
+```
+
+All defaults remain active. Additional detectors also receive eligible
+whole-cell values independently of their header aliases; aliases are separate
+schema hints, not a filter. A header hint alone may yield a candidate even
+without a value match. Kind names follow `[A-Z][A-Z0-9_]{0,63}`; built-in,
+schema-only and duplicate kind names are rejected in additive mode. Use a
+project-specific prefix such as ORG_. A maximum of 64 value detectors total
+(currently 12 built-ins + 52 extras) is accepted. A detector has at most
+64 custom aliases (tuple of nonempty strings, up to 128 characters each,
+not empty or duplicate after normalization). Empty alias tuples are allowed.
+The iterable is consumed only up to the limit plus one and snapshotted.
+These are registration bounds, not a total dataset-size restriction.
+
+The legacy explicit `detectors=[...]` mode preserves replacement semantics
+and its previous alias contract; passing both collection parameters is
+rejected. Existing reports, `summary(include_context=True)` and policy drafts
+keep their semantics. `PostgresAdapter.scan` and `ClickHouseAdapter.scan`
+also accept `extra_detectors=[...]`; their sampling and read-only contracts
+are unchanged and registration is validated before connection.
+
+Callbacks receive trimmed strings that passed existing sampling, type and
+character limits (including eligible integers converted to strings).
+Ordinary coroutine/generator predicates are rejected at registration; a
+callback must return a Python bool, not a coroutine, number or NumPy boolean.
+Exceptions and non-bool returns abort discovery instead of being interpreted
+as negative detections. Error messages do not include callback exception text
+or raw cell values. Traceback local variables, instrumentation and callbacks
+themselves can still expose input data. Only pass code you trust; there is no
+sandbox, time limit, I/O restriction, guarantee of deterministic behavior or
+protection against a malicious or slow callback. Use pure bounded predicates.
+No package entry-point discovery, configuration-driven imports, dynamic code
+execution from configuration, regex rule engine, marketplace or enterprise
+registry is included. No new runtime dependencies.
+
+Custom kinds are normal candidates with the same context-review and
+suppress-all draft requirements. A match is not identity verification, and
+absence of a match never authorizes releasing the data.

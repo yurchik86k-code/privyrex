@@ -264,10 +264,11 @@ class PostgresAdapter:
         except Exception:
             raise DataError("PostgreSQL schema validation failed.") from None
 
-    def scan(self, source: TableRef, *, max_rows=1000) -> PostgresDiscovery:
+    def scan(self, source: TableRef, *, max_rows=1000,
+             extra_detectors=None) -> PostgresDiscovery:
         """Restricted sample. Discovery does not establish anonymity."""
         _check_batch(max_rows)
-        scanner = PIIScanner(max_rows=max_rows)
+        scanner = PIIScanner(max_rows=max_rows, extra_detectors=extra_detectors)
         try:
             with _read_session(self._source_env, source) as (conn, sql, q, desc):
                 with conn.cursor() as cur:

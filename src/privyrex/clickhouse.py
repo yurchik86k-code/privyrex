@@ -410,10 +410,11 @@ class ClickHouseAdapter:
         except Exception:
             raise DataError("ClickHouse schema validation failed.") from None
 
-    def scan(self, source: ClickHouseTableRef, *, max_rows=1000) -> ClickHouseDiscovery:
+    def scan(self, source: ClickHouseTableRef, *, max_rows=1000,
+             extra_detectors=None) -> ClickHouseDiscovery:
         _ref(source)
         _batch(max_rows)
-        scanner = PIIScanner(max_rows=max_rows)
+        scanner = PIIScanner(max_rows=max_rows, extra_detectors=extra_detectors)
         try:
             with _client(self._source_env) as client:
                 _require_read_only(client)
