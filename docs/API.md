@@ -71,6 +71,17 @@ the prior report schema. PostgreSQL and ClickHouse discovery wrappers also
 accept `summary(include_context=True)`. Review unknowns as well before release. Read
 [DISCOVERY.md](DISCOVERY.md) for detection scope and caveats.
 
+### Custom Detector Foundation
+
+Use `PIIScanner(extra_detectors=[Detector(kind, matches, aliases)])` to extend
+the defaults. `matches` is trusted synchronous Python code receiving an
+eligible normalized whole-cell string and returning a real `bool`.
+The legacy `detectors=[...]` mode still replaces the value detectors; do not
+pass both modes. The database adapters accept `scan(source, max_rows=1000,
+extra_detectors=[...])`. They validate extensions before opening a connection.
+For limits, callback error handling and trust boundaries, see
+[DISCOVERY.md](DISCOVERY.md#custom-detector-foundation-p4-unreleased).
+
 ## Database adapters
 
 ```python
