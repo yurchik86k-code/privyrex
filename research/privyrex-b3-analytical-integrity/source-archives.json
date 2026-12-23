@@ -1,0 +1,14 @@
+{
+  "P1": {
+    "archive": "Privyrex_P1_JOIN_Lab.zip",
+    "sha256": "3a79cd1deb7f3665e7ed76e8de73541474bf16114d9a7b2b648d1b76c3c211cd"
+  },
+  "P2": {
+    "archive": "Privyrex_P2_DB_Integrity_Lab.zip",
+    "sha256": "6a73f81c680ec58ab938bbc776777b58f39db51655aad99c4158c9c362c30923"
+  },
+  "P3": {
+    "archive": "Privyrex_P3_Incremental_Pipeline_Lab.zip",
+    "sha256": "e6e4b6925ccd8027b1826ca4b3b3454c676a4610f2f4985c098b87443c16aa5d"
+  }
+}
