@@ -10,7 +10,7 @@ analytical columns and transferring protected datasets. Data processing takes
 place in your Python process and explicitly configured data systems. There is
 no hosted service, telemetry, account requirement or artificial row quota.
 
-**Status: 0.5.0b2 (beta pre-release).** Use only synthetic or approved
+**Status: 0.5.0b3 (beta pre-release).** Use only synthetic or approved
 test data until your own security and compliance assessment is complete.
 Pseudonymization, masking and generalization do not guarantee anonymity.
 
@@ -41,7 +41,9 @@ python -m pip install -e '.[all]'
 
 Install individual extras as needed: `pandas`, `arrow`, `polars`,
 `postgres`, `clickhouse`, `performance`, `test`.
-When available on PyPI, the equivalent registry installation will be `python -m pip install --pre 'privyrex[all]'`.
+For the published beta, use `python -m pip install --pre 'privyrex[all]'`.
+To install this exact release after publication, use
+`python -m pip install 'privyrex[all]==0.5.0b3'`.
 
 ## Quick start
 
@@ -98,6 +100,39 @@ Null values remain null. The precise supported types differ by adapter.
 HMAC tokens remain potentially personal data. Never use a demo key in real
 deployments, and avoid printing output tokens, identifiers or keys.
 
+## Discovery extensions in 0.5.0b3
+
+- Whole-cell IPv4/IPv6 detection and refined column hints.
+- Heuristic name and address evidence for selected RU/KZ/EN forms, and
+  context-gated birth-date validation.
+- Optional explainable context review that preserves all original candidates.
+- Additive custom detectors for trusted application-specific Python rules.
+
+```python
+import re
+from privyrex import Detector, PIIScanner
+
+pattern = re.compile(r"PT-[0-9]{6}")
+patient_code = Detector(
+    "ORG_PATIENT_CODE",
+    lambda value: pattern.fullmatch(value) is not None,
+    ("patient_code",),
+)
+scanner = PIIScanner(extra_detectors=[patient_code])
+report = scanner.scan_records([
+    {"email": "demo@example.invalid", "field_01": "PT-000001"},
+])
+print(report.summary(include_context=True))  # Aggregate evidence only.
+```
+
+Custom detectors receive eligible whole-cell strings and run as trusted
+Python code, without sandboxing. They must be synchronous and return bool.
+Both built-in and custom findings remain review candidates. Unknown columns
+must also be reviewed; a suppress-all draft is not a release authorization.
+No claim of complete detection, anonymity or production accuracy is made.
+See [discovery notes](https://github.com/yurchik86k-code/privyrex/blob/main/docs/DISCOVERY.md)
+for supported formats, constraints and limitations.
+
 ## Pipelines and scale
 
 For Parquet and databases, bounded batches avoid materializing the entire
@@ -116,7 +151,7 @@ measurement, not a current performance promise or database benchmark.
 - [PostgreSQL](https://github.com/yurchik86k-code/privyrex/blob/main/docs/POSTGRESQL.md)
 - [ClickHouse](https://github.com/yurchik86k-code/privyrex/blob/main/docs/CLICKHOUSE.md)
 - [Threat model and limitations](https://github.com/yurchik86k-code/privyrex/blob/main/docs/THREAT_MODEL.md)
-- [Preparation and validation report](https://github.com/yurchik86k-code/privyrex/blob/main/docs/QA_v0.5.0b1.md)
+- [Preparation and validation report](https://github.com/yurchik86k-code/privyrex/blob/main/docs/QA_v0.5.0b3.md)
 - [Release checklist](https://github.com/yurchik86k-code/privyrex/blob/main/docs/RELEASE.md)
 - [Security reporting](https://github.com/yurchik86k-code/privyrex/blob/main/SECURITY.md)
 - [Contributing](https://github.com/yurchik86k-code/privyrex/blob/main/CONTRIBUTING.md)
@@ -152,6 +187,7 @@ python -m pip check
 python -m pytest -ra
 python examples/demo.py
 python examples/discovery_demo.py
+python examples/custom_detector_demo.py
 ```
 
 The local release gate builds a source distribution and wheel, checks package

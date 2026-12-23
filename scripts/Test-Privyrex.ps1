@@ -33,7 +33,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Performance dependencies unavailable' }
     & $Python -m pytest -ra
     if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
-    foreach ($Demo in @('examples/demo.py','examples/discovery_demo.py')) {
+    foreach ($Demo in @('examples/demo.py','examples/discovery_demo.py','examples/custom_detector_demo.py')) {
         & $Python $Demo
         if ($LASTEXITCODE -ne 0) { throw 'Integration demo failed' }
     }
@@ -44,7 +44,7 @@ try {
     $Lock=& $Python -m pip freeze --exclude-editable
     if ($LASTEXITCODE -ne 0) { throw 'Freeze failed' }
     $Lock | Set-Content -Encoding ASCII requirements-lock-clean.txt
-    Write-Host 'PRIVYREX V0.5.0b2 LOCAL QA: PASS' -ForegroundColor Green
+    Write-Host 'PRIVYREX V0.5.0b3 LOCAL QA: PASS' -ForegroundColor Green
 }
 finally {
     Get-ChildItem Env:PIP_* | ForEach-Object { Remove-Item -LiteralPath ('Env:'+$_.Name) }

@@ -80,7 +80,7 @@ The legacy `detectors=[...]` mode still replaces the value detectors; do not
 pass both modes. The database adapters accept `scan(source, max_rows=1000,
 extra_detectors=[...])`. They validate extensions before opening a connection.
 For limits, callback error handling and trust boundaries, see
-[DISCOVERY.md](DISCOVERY.md#custom-detector-foundation-p4-unreleased).
+[DISCOVERY.md](DISCOVERY.md#custom-detector-foundation-p4).
 
 ## Database adapters
 

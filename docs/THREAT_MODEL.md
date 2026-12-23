@@ -1,4 +1,4 @@
-# Threat model — beta 0.5.0b2
+# Threat model — beta 0.5.0b3
 
 ## Trust model
 
@@ -18,7 +18,12 @@ to configured sources and destinations. No telemetry or hosted processing.
 - Canonical typed HMAC-SHA256, key version and domain separation, at least
   32 decoded secret bytes. Key entropy/lifecycle are the operator's responsibility.
 - Discovery is bounded and conservative; no raw cell examples in reports.
-  Draft suppresses every column. Unknown is not automatically safe.
+  Optional context review preserves candidates; conflict queues are not
+  safe/non-PII classifications. Draft suppresses every column. Unknown is not
+  automatically safe.
+- Additive custom detectors cannot replace built-in kind names. Registration
+  and per-cell inputs are bounded; a trusted synchronous callable must return
+  bool. Callback exceptions abort discovery with generic error messages.
 - Arrow output drops schema metadata; Parquet creates a private temporary
   output and publishes without overwriting. Cleanup errors are sanitized and
   indicate whether the output was published.
@@ -45,6 +50,11 @@ to configured sources and destinations. No telemetry or hosted processing.
   process environment, backups and possibly swap. Python cannot promise
   zeroization. External drivers and custom callbacks may emit diagnostics.
   Protect logs, environment injection, debug tools, ACLs and network paths.
+- Custom predicates can execute arbitrary Python, perform I/O, retain values
+  or run indefinitely. Validation does not sandbox them or bound execution
+  time. Invoke only reviewed trusted code; avoid raw values in diagnostics.
+- Prefix sampling and finite heuristic coverage miss uncommon and late-row
+  PII. Context conflicts and no-match findings do not establish safe release.
 - Reports disclose technical names/counts. Never use raw personal values as
   identifiers, policy labels, or column names.
 - Server roles and ACLs are external enforcement. Destination default grants

@@ -5,7 +5,7 @@ from .keys import KeyProvider, EnvironmentKeyProvider
 from .discovery import PIIScanner, ScanReport, ColumnScan, Finding
 from .detectors import Detector
 
-__version__ = "0.5.0b2"
+__version__ = "0.5.0b3"
 __all__ = ["PrivacyEngine", "Policy", "AuditReport", "TransformResult", "PrivacyError", "PolicyError", "DataError", "KeyError", "KeyProvider", "EnvironmentKeyProvider"]
 __all__ += ['PIIScanner', 'ScanReport', 'ColumnScan', 'Finding', 'Detector']
 

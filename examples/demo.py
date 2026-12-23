@@ -1,4 +1,5 @@
 """Synthetic records only. Generates an ephemeral key; never prints tokens or raw data."""
+import privyrex
 import base64
 import json
 import os
@@ -26,7 +27,7 @@ def main():
     joined = o.data.merge(c.data, on="customer_id", validate="many_to_one")
     if len(joined) != 3 or joined["amount"].sum() != 2500 or not c.data["iin"].isna().all():
         raise RuntimeError("Synthetic privacy smoke test failed")
-    print("Privyrex v0.5.0b2 | synthetic smoke test")
+    print(f"Privyrex v{privyrex.__version__} | synthetic smoke test")
     print(json.dumps(c.audit.to_dict(), indent=2))
     print(json.dumps(o.audit.to_dict(), indent=2))
     print("JOIN: PASS (3 rows, sum=2500)")
